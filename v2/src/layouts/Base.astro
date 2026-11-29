@@ -1,0 +1,99 @@
+---
+import { Font } from 'astro:assets';
+import Cabecera from '@/componentes/Cabecera.astro';
+import Pie from '@/componentes/Pie.astro';
+import { perfil } from '@/data/perfil';
+import { usarTextos } from '@/i18n';
+import { idiomas, ruta, type Idioma, type Pagina } from '@/i18n/rutas';
+import temaInicial from '@/scripts/tema-inicial.js?raw';
+import '@/styles/global.css';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina;
+  titulo: string;
+  descripcion: string;
+  /** La 404 no se indexa ni tiene versión en otro idioma. */
+  indexable?: boolean;
+}
+
+const { idioma, pagina, titulo, descripcion, indexable = true } = Astro.props;
+const t = usarTextos(idioma);
+const absoluta = (camino: string) => new URL(camino, Astro.site).href;
+
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nombre,
+  jobTitle: perfil.puesto[idioma],
+  url: absoluta('/'),
+  sameAs: [perfil.github, perfil.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Almería',
+    addressCountry: 'ES',
+  },
+};
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexable ? (
+      <>
+        <link rel="canonical" href={absoluta(ruta(idioma, pagina))} />
+        {idiomas.map((otro) => (
+          <link rel="alternate" hreflang={otro} href={absoluta(ruta(otro, pagina))} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absoluta(ruta('es', pagina))} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={absoluta(ruta(idioma, pagina))} />
+    <meta property="og:locale" content={t.idioma.codigo} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--fuente-recursive" preload />
+    <script is:inline set:html={temaInicial.replaceAll('\r\n', '\n').trim()} />
+    {pagina.tipo === 'inicio' && indexable && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
+    )}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">
+      {t.saltar}
+    </a>
+    <Cabecera idioma={idioma} pagina={pagina} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie idioma={idioma} />
+    <script>
+      import '@/scripts/lampara';
+    </script>
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--acento);
+    color: var(--sobre-acento);
+  }
+
+  .saltar:focus {
+    top: 1rem;
+  }
+</style>

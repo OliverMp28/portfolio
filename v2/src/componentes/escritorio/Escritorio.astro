@@ -1,0 +1,247 @@
+---
+/*
+  Mi escritorio, dibujado a partir de dos fotos de la misma mesa. Todo el color
+  viene de los tokens, así que cambiar de tema es cambiar la luz.
+  El hueco de la pantalla del portátil lo rellena quien usa el componente.
+*/
+import { usarTextos } from '@/i18n';
+import type { Idioma } from '@/i18n/rutas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = usarTextos(Astro.props.idioma);
+
+const lamas = Array.from({ length: 17 }, (_, i) => 24 + i * 18);
+
+// Teclado en perspectiva: cada fila es más ancha cuanto más cerca está.
+const arriba = { y: 452, izq: 352, der: 728 };
+const abajo = { y: 494, izq: 334, der: 746 };
+const filas = 4;
+const columnas = 13;
+const teclas = Array.from({ length: filas }, (_, f) => {
+  const borde = (v: number) => {
+    const p = v / filas;
+    return {
+      y: arriba.y + (abajo.y - arriba.y) * p,
+      izq: arriba.izq + (abajo.izq - arriba.izq) * p,
+      der: arriba.der + (abajo.der - arriba.der) * p,
+    };
+  };
+  const a = borde(f + 0.1);
+  const b = borde(f + 0.82);
+  return Array.from({ length: columnas }, (_, c) => {
+    const x = (linea: typeof a, k: number) =>
+      (linea.izq + ((linea.der - linea.izq) * k) / columnas).toFixed(1);
+    return [
+      `${x(a, c + 0.08)},${a.y.toFixed(1)}`,
+      `${x(a, c + 0.92)},${a.y.toFixed(1)}`,
+      `${x(b, c + 0.92)},${b.y.toFixed(1)}`,
+      `${x(b, c + 0.08)},${b.y.toFixed(1)}`,
+    ].join('L');
+  });
+})
+  .flat()
+  .map((puntos) => `M${puntos}z`)
+  .join('');
+---
+
+<div class="escritorio">
+  <svg viewBox="0 0 800 640" aria-hidden="true">
+    <g class="ventana">
+      {lamas.map((y) => (
+        <rect x="60" y={y} width="700" height="10" rx="2" />
+      ))}
+      <path class="cordel" d="M150 24v312M670 24v312"></path>
+      <rect class="riel" x="54" y="8" width="712" height="14" rx="3"></rect>
+      <rect class="riel" x="60" y="332" width="700" height="12" rx="3"></rect>
+    </g>
+
+    <g class="luz">
+      <circle class="luz-3" cx="190" cy="380" r="430"></circle>
+      <circle class="luz-2" cx="190" cy="380" r="290"></circle>
+      <circle class="luz-1" cx="190" cy="380" r="180"></circle>
+    </g>
+
+    <g class="mesa">
+      <path class="canto" d="M74 560h26l-6 80H80zM700 560h26l-6 80h-14z"></path>
+      <path class="tabla" d="M6 516h788v34H6z"></path>
+      <path class="canto" d="M6 550h788v14H6z"></path>
+      <path
+        class="veta"
+        d="M40 526h190M270 526h60M120 538h330M500 538h210M560 526h150"
+      ></path>
+    </g>
+
+    <path class="cable" d="M262 498c30 10 44 -4 66 10"></path>
+
+    <g class="portatil">
+      <path class="base" d="M324 440h432l34 70H290z"></path>
+      <path
+        class="canto-base"
+        d="M290 510h500v10a6 6 0 0 1-6 6H296a6 6 0 0 1-6-6z"
+      ></path>
+      <path class="teclas" d={teclas}></path>
+      <path class="raton" d="M496 498h88l4 9h-96z"></path>
+      <rect class="marco" x="318" y="142" width="444" height="300" rx="12"></rect>
+    </g>
+
+    <g class="lampara">
+      <path class="pata-atras" d="M92 448l16-8 46 78h-22zM288 448l-16-8-46 78h22z"></path>
+      <circle class="esfera" cx="190" cy="372" r="112"></circle>
+      <path
+        class="sombra"
+        d="M104 444a112 112 0 0 0 198-72a112 112 0 0 0-34-80a128 128 0 0 1-164 152z"
+      ></path>
+      <g class="crateres">
+        <ellipse cx="158" cy="322" rx="30" ry="24"></ellipse>
+        <ellipse cx="226" cy="336" rx="17" ry="14"></ellipse>
+        <ellipse cx="196" cy="388" rx="38" ry="27"></ellipse>
+        <ellipse cx="122" cy="384" rx="16" ry="20"></ellipse>
+        <ellipse cx="254" cy="404" rx="20" ry="24"></ellipse>
+        <ellipse cx="160" cy="442" rx="20" ry="13"></ellipse>
+        <ellipse cx="204" cy="288" rx="12" ry="8"></ellipse>
+      </g>
+      <path class="pata" d="M108 518l82-46 82 46h-34l-48-26-48 26z"></path>
+    </g>
+  </svg>
+
+  <div class="pantalla">
+    <slot />
+  </div>
+
+  <button
+    type="button"
+    class="interruptor"
+    data-lampara
+    aria-pressed="false"
+    aria-label={t.lampara}
+    hidden
+  ></button>
+</div>
+
+<style>
+  .escritorio {
+    position: relative;
+    aspect-ratio: 800 / 640;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ventana {
+    fill: var(--lama);
+  }
+  .cordel {
+    stroke: var(--riel);
+    stroke-width: 2;
+    fill: none;
+  }
+  .riel {
+    fill: var(--riel);
+  }
+
+  .luz circle {
+    transform-origin: 190px 380px;
+    transform: scale(0);
+    transition: transform 320ms steps(4, end);
+  }
+
+  .luz-1 {
+    fill: var(--luz-1);
+  }
+  .luz-2 {
+    fill: var(--luz-2);
+  }
+  .luz-3 {
+    fill: var(--luz-3);
+  }
+
+  /* Sin JavaScript manda la preferencia del sistema. */
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-tema])) .luz circle {
+      transform: scale(1);
+    }
+  }
+
+  :global([data-tema='noche']) .luz circle {
+    transform: scale(1);
+  }
+
+  .tabla {
+    fill: var(--mesa);
+  }
+  .canto {
+    fill: var(--mesa-canto);
+  }
+  .veta {
+    stroke: var(--mesa-veta);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .cable {
+    stroke: var(--portatil);
+    stroke-width: 5;
+    fill: none;
+  }
+
+  .marco {
+    fill: var(--portatil);
+  }
+  .base {
+    fill: var(--portatil-base);
+  }
+  .canto-base {
+    fill: var(--portatil);
+  }
+  .teclas {
+    fill: var(--tecla);
+  }
+  .raton {
+    fill: var(--portatil);
+  }
+
+  .esfera {
+    fill: var(--luna);
+  }
+  .sombra {
+    fill: var(--luna-sombra);
+  }
+  .crateres {
+    fill: var(--crater);
+  }
+  .pata {
+    fill: var(--soporte);
+  }
+  .pata-atras {
+    fill: var(--soporte-oscuro);
+  }
+
+  .pantalla {
+    position: absolute;
+    left: 41.5%;
+    top: 24.4%;
+    width: 52%;
+    height: 42.2%;
+    overflow: hidden;
+    border-radius: 0.2rem;
+    background: var(--pantalla);
+    container-type: inline-size;
+  }
+
+  .interruptor {
+    position: absolute;
+    left: 9.75%;
+    top: 40.6%;
+    width: 28%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+</style>

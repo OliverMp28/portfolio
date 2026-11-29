@@ -1,0 +1,27 @@
+---
+import { perfil } from '@/data/perfil';
+import { usarTextos } from '@/i18n';
+import type { Idioma } from '@/i18n/rutas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = usarTextos(Astro.props.idioma);
+---
+
+<footer>
+  <div class="contenedor">
+    <p>
+      {perfil.nombre}. {t.pie}
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: 2rem 2.5rem;
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,0 +1,11 @@
+# Configuración de pnpm para la v2.
+
+# Espera 3 días antes de aceptar una versión recién publicada: la mayoría de
+# los paquetes maliciosos se retiran en horas.
+minimumReleaseAge: 4320
+
+# No instala una versión publicada con menos garantías que las anteriores.
+trustPolicy: no-downgrade
+
+# Ningún paquete ejecuta scripts de instalación si no está aquí en true.
+allowBuilds: {}

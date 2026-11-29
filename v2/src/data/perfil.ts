@@ -1,0 +1,119 @@
+import type { Idioma } from '@/i18n/rutas';
+
+type Traducido = Record<Idioma, string>;
+
+/** Fuente única de los datos personales: portada, CV y datos estructurados. */
+export const perfil = {
+  nombre: 'Oliver Llauca Galvez',
+  nombreCorto: 'Oliver Llauca',
+  correo: 'olivermppr@gmail.com',
+  github: 'https://github.com/OliverMp28',
+  linkedin: 'https://www.linkedin.com/in/oliver-l-233417295/',
+  puesto: {
+    es: 'Desarrollador full stack',
+    en: 'Full stack developer',
+  } satisfies Traducido,
+  disponibilidad: {
+    es: 'Busco trabajo a jornada parcial, en Almería, híbrido o remoto. También me mudaría a otra ciudad.',
+    en: 'I’m looking for part-time work in Almería, hybrid or remote. I would also move to another city.',
+  } satisfies Traducido,
+};
+
+export interface Puesto {
+  empresa: Traducido;
+  puesto: Traducido;
+  periodo: Traducido;
+  texto: Traducido;
+}
+
+export const experiencia: Puesto[] = [
+  {
+    empresa: { es: 'Portal inmobiliario', en: 'Real estate portal' },
+    puesto: {
+      es: 'Socio y desarrollador full stack',
+      en: 'Partner and full stack developer',
+    },
+    periodo: { es: 'Actualmente', en: 'Present' },
+    texto: {
+      es: 'Somos tres: un socio que conoce el sector inmobiliario peruano, un desarrollador centrado en backend y base de datos, y yo. Llevo el frontend, parte del backend, el buscador y el despliegue.',
+      en: 'There are three of us: a partner who knows the Peruvian real estate sector, a developer focused on backend and database, and me. I handle the frontend, part of the backend, the search engine and deployment.',
+    },
+  },
+  {
+    empresa: { es: 'Creative Quality, Granada', en: 'Creative Quality, Granada' },
+    puesto: { es: 'Programador web', en: 'Web developer' },
+    periodo: {
+      es: 'De marzo de 2024 a septiembre de 2025',
+      en: 'March 2024 to September 2025',
+    },
+    texto: {
+      es: 'Entré en prácticas y me quedé como programador. Trabajé en Time Laboris, sobre todo en el backend con PHP y MySQL, y también en la interfaz.',
+      en: 'I joined as an intern and stayed on as a developer. I worked on Time Laboris, mostly on the backend with PHP and MySQL, and also on the interface.',
+    },
+  },
+  {
+    empresa: { es: 'Por cuenta propia', en: 'Freelance' },
+    puesto: { es: 'Desarrollador WordPress', en: 'WordPress developer' },
+    periodo: {
+      es: 'Septiembre y octubre de 2024',
+      en: 'September and October 2024',
+    },
+    texto: {
+      es: 'Una tienda de perfumes y una web inmobiliaria, tratando directamente con los clientes.',
+      en: 'A perfume shop and a real estate website, dealing directly with the clients.',
+    },
+  },
+];
+
+export interface Estudio {
+  titulo: Traducido;
+  centro: Traducido;
+  periodo: Traducido;
+}
+
+export const estudios: Estudio[] = [
+  {
+    titulo: {
+      es: 'Grado en Ingeniería Informática',
+      en: 'Bachelor’s degree in Computer Engineering',
+    },
+    centro: { es: 'Universidad de Almería', en: 'University of Almería' },
+    periodo: { es: 'En curso', en: 'In progress' },
+  },
+  {
+    titulo: {
+      es: 'Desarrollo de Aplicaciones Web, grado superior',
+      en: 'Web Application Development, higher vocational degree',
+    },
+    centro: { es: 'Atlántida, Granada', en: 'Atlántida, Granada' },
+    periodo: { es: '2024 a 2025', en: '2024 to 2025' },
+  },
+  {
+    titulo: {
+      es: 'Desarrollo de Aplicaciones Multiplataforma, grado superior',
+      en: 'Cross-platform Application Development, higher vocational degree',
+    },
+    centro: { es: 'Atlántida, Granada', en: 'Atlántida, Granada' },
+    periodo: { es: '2022 a 2024', en: '2022 to 2024' },
+  },
+];
+
+export interface GrupoHerramientas {
+  grupo: Traducido;
+  lista: string[];
+}
+
+export const herramientas: GrupoHerramientas[] = [
+  {
+    grupo: { es: 'Frontend', en: 'Frontend' },
+    lista: ['TypeScript', 'React', 'Inertia', 'Astro', 'Tailwind CSS', 'PixiJS'],
+  },
+  {
+    grupo: { es: 'Backend', en: 'Backend' },
+    lista: ['PHP', 'Laravel', 'PostgreSQL', 'MySQL', 'MariaDB', 'Python'],
+  },
+  {
+    grupo: { es: 'Herramientas', en: 'Tools' },
+    lista: ['Git', 'Docker', 'GitHub Actions', 'Playwright', 'Figma', 'Claude Code'],
+  },
+];

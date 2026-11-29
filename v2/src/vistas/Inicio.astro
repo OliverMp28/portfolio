@@ -1,0 +1,466 @@
+---
+import { getImage, Image } from 'astro:assets';
+import fotoOliver from '@/assets/fotos/oliver.jpg';
+import Escritorio from '@/componentes/escritorio/Escritorio.astro';
+import Pantalla, { type Captura } from '@/componentes/islas/Pantalla';
+import { estudios, experiencia, herramientas, perfil } from '@/data/perfil';
+import { proyectosDe, tieneFicha } from '@/data/proyectos';
+import { usarTextos } from '@/i18n';
+import { ruta, type Idioma } from '@/i18n/rutas';
+import Base from '@/layouts/Base.astro';
+import codigoLampara from '@/scripts/lampara.ts?raw';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = usarTextos(idioma);
+const proyectos = await proyectosDe(idioma);
+const principales = proyectos.filter(({ data }) => data.tipo === 'ficha');
+const otros = proyectos.filter(({ data }) => data.tipo === 'lista');
+
+const capturas: Captura[] = await Promise.all(
+  principales.map(async ({ slug, data }) => {
+    if (!data.captura) return { slug, imagen: null };
+    const opciones = { src: data.captura, format: 'webp' as const, quality: 78 };
+    const [pequena, grande] = await Promise.all([
+      getImage({ ...opciones, width: 640 }),
+      getImage({ ...opciones, width: 1280 }),
+    ]);
+    return {
+      slug,
+      imagen: {
+        src: grande.src,
+        srcSet: `${pequena.src} 640w, ${grande.src} 1280w`,
+        alt: data.capturaAlt ?? '',
+      },
+    };
+  }),
+);
+
+// Lo que se ve en el portátil es el código real del interruptor.
+const fuente = codigoLampara.replaceAll('\r\n', '\n');
+const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
+---
+
+<Base
+  idioma={idioma}
+  pagina={{ tipo: 'inicio' }}
+  titulo={t.meta.titulo}
+  descripcion={t.meta.descripcion}
+>
+  <div class="cuarto">
+    <div class="contenedor reparto">
+      <div class="columna">
+        <section class="presentacion">
+          <h1>{t.hero.titulo}</h1>
+          <p class="entrada">{t.hero.texto}</p>
+          <p>{perfil.disponibilidad[idioma]}</p>
+          <p class="acciones">
+            <a class="tecla tecla-principal" href="#proyectos">
+              {t.hero.verProyectos}
+            </a>
+            <a class="tecla" href={`mailto:${perfil.correo}`}>
+              {t.hero.escribir}
+            </a>
+          </p>
+        </section>
+      </div>
+
+      <div class="escena">
+        <Escritorio idioma={idioma}>
+          <Pantalla
+            client:media="(min-width: 64rem)"
+            capturas={capturas}
+            codigo={codigo}
+            archivo="lampara.ts"
+            busqueda={t.proyectos.busqueda}
+          />
+        </Escritorio>
+        <p class="pista" data-pista hidden>
+          {t.hero.pista}
+        </p>
+      </div>
+
+      <section class="proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
+        <h2 id="titulo-proyectos">{t.proyectos.titulo}</h2>
+        {principales.map((proyecto) => (
+          <article data-proyecto={proyecto.slug}>
+            <h3>{proyecto.data.titulo}</h3>
+            {proyecto.data.captura && (
+              <Image
+                class="captura"
+                src={proyecto.data.captura}
+                alt={proyecto.data.capturaAlt ?? ''}
+                widths={[400, 700]}
+                sizes="(min-width: 64rem) 1px, 92vw"
+                loading="lazy"
+              />
+            )}
+            <p class="resumen">{proyecto.data.resumen}</p>
+            <p class="dato">{proyecto.data.rol}</p>
+            <p class="dato">
+              {t.proyectos.estado[proyecto.data.estado]}. {t.proyectos.tecnologias}{' '}
+              {proyecto.data.tecnologias.join(', ')}.
+            </p>
+            <p class="enlaces">
+              {tieneFicha(proyecto) && (
+                <a href={ruta(idioma, { tipo: 'proyecto', slug: proyecto.slug })}>
+                  {t.proyectos.leer}
+                  <span class="sr-only">: {proyecto.data.titulo}</span>
+                </a>
+              )}
+              {proyecto.data.web && (
+                <a href={proyecto.data.web}>
+                  {t.proyectos.probar}
+                  <span class="sr-only">: {proyecto.data.titulo}</span>
+                </a>
+              )}
+              {proyecto.data.codigo && (
+                <a href={proyecto.data.codigo}>
+                  {t.proyectos.codigo}
+                  <span class="sr-only">: {proyecto.data.titulo}</span>
+                </a>
+              )}
+            </p>
+          </article>
+        ))}
+      </section>
+    </div>
+  </div>
+
+  {otros.length > 0 && (
+    <section class="contenedor bloque" aria-labelledby="titulo-otros">
+      <h2 id="titulo-otros">{t.proyectos.otros}</h2>
+      {otros.map(({ data }) => (
+        <p class="otro">
+          <a href={data.web}>{data.titulo}</a>. {data.resumen}
+        </p>
+      ))}
+    </section>
+  )}
+
+  <section class="contenedor bloque" id="experiencia" aria-labelledby="titulo-exp">
+    <h2 id="titulo-exp">{t.experiencia.titulo}</h2>
+    <ol class="lista">
+      {experiencia.map((puesto) => (
+        <li>
+          <p class="cuando">{puesto.periodo[idioma]}</p>
+          <div>
+            <h3>{puesto.puesto[idioma]}</h3>
+            <p class="dato">{puesto.empresa[idioma]}</p>
+            <p>{puesto.texto[idioma]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="contenedor bloque" id="sobre-mi" aria-labelledby="titulo-mi">
+    <h2 id="titulo-mi">{t.sobreMi.titulo}</h2>
+    <div class="sobre-mi">
+      <Image
+        src={fotoOliver}
+        alt={perfil.nombreCorto}
+        width={176}
+        height={176}
+        densities={[1, 2]}
+        class="foto"
+      />
+      <div class="texto">
+        {t.sobreMi.texto.map((parrafo) => (
+          <p>{parrafo}</p>
+        ))}
+      </div>
+    </div>
+
+    <div class="dos">
+      <div>
+        <h3>{t.sobreMi.estudios}</h3>
+        <ul>
+          {estudios.map((estudio) => (
+            <li>
+              {estudio.titulo[idioma]}
+              <span class="dato">
+                {estudio.centro[idioma]}, {estudio.periodo[idioma].toLowerCase()}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>{t.sobreMi.herramientas}</h3>
+        <ul>
+          {herramientas.map(({ grupo, lista }) => (
+            <li>
+              {grupo[idioma]}
+              <span class="dato">{lista.join(', ')}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor bloque" id="contacto" aria-labelledby="titulo-contacto">
+    <h2 id="titulo-contacto">{t.contacto.titulo}</h2>
+    <p>{perfil.disponibilidad[idioma]}</p>
+    <p class="correo">
+      <a href={`mailto:${perfil.correo}`}>{perfil.correo}</a>
+    </p>
+    <p class="acciones">
+      <button
+        type="button"
+        class="tecla"
+        data-copiar={perfil.correo}
+        data-copiado={t.contacto.copiado}
+        hidden
+      >
+        {t.contacto.copiar}
+      </button>
+      <a class="tecla" href={perfil.linkedin}>
+        LinkedIn
+      </a>
+      <a class="tecla" href={perfil.github}>
+        GitHub
+      </a>
+    </p>
+    <p class="sr-only" role="status" data-aviso></p>
+  </section>
+</Base>
+
+<script>
+  import '@/scripts/copiar';
+</script>
+
+<style>
+  .cuarto {
+    background: var(--pared);
+    /* Recorta la luz por los lados y por abajo, no por arriba. */
+    clip-path: inset(-12rem 0 0 0);
+  }
+
+  .reparto {
+    display: grid;
+    gap: 1rem 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .presentacion {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: clamp(0.5rem, 4vh, 4rem);
+    max-width: 34rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 1.5rem + 2.9vw, 3.6rem);
+  }
+
+  .entrada {
+    font-size: 1.15rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Debajo de la mesa, entre las patas. */
+  .pista {
+    position: absolute;
+    left: 16%;
+    bottom: 2%;
+    color: var(--tinta-suave);
+    font-size: clamp(0.75rem, 3.4vw, 0.95rem);
+  }
+
+  /* En móvil la mesa va lo primero: es lo que más dice de la web. */
+  .escena {
+    position: relative;
+    order: -1;
+    max-width: 44rem;
+  }
+
+  .proyectos {
+    position: relative;
+    z-index: 1;
+    max-width: 34rem;
+  }
+
+  .proyectos h2,
+  .bloque h2 {
+    font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.4rem);
+    margin-bottom: 1.5rem;
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-bottom: 3.5rem;
+  }
+
+  article h3 {
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  }
+
+  article[data-activo] h3 {
+    color: var(--acento);
+  }
+
+  .resumen {
+    font-size: 1.15rem;
+  }
+
+  .dato {
+    color: var(--tinta-suave);
+  }
+
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    font-weight: 650;
+  }
+
+  .captura {
+    border-radius: 0.5rem;
+    border: 8px solid var(--portatil);
+  }
+
+  .bloque {
+    padding-block: 3.5rem 1rem;
+  }
+
+  .otro {
+    max-width: 42rem;
+  }
+
+  .lista {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .lista li {
+    display: grid;
+    gap: 0.25rem 2.5rem;
+  }
+
+  .lista li > div {
+    max-width: 40rem;
+  }
+
+  .cuando {
+    color: var(--tinta-suave);
+  }
+
+  .bloque h3 {
+    font-size: 1.25rem;
+  }
+
+  .lista p + p {
+    margin-top: 0.5rem;
+  }
+
+  .sobre-mi {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .foto {
+    border-radius: 50%;
+    width: 8.5rem;
+    height: 8.5rem;
+    object-fit: cover;
+  }
+
+  .texto {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+
+  .dos {
+    display: grid;
+    gap: 2rem 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .dos h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  .dos ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .dos .dato {
+    display: block;
+  }
+
+  .correo {
+    margin-block: 0.75rem 1.25rem;
+    font-size: clamp(1.25rem, 1rem + 1.8vw, 2rem);
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 48rem) {
+    .lista li {
+      grid-template-columns: 13rem 1fr;
+    }
+
+    .sobre-mi {
+      grid-template-columns: auto 1fr;
+    }
+
+    .dos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .reparto {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-rows: auto auto;
+    }
+
+    /* El escritorio se queda a la vista mientras pasan los proyectos. */
+    .escena {
+      order: 0;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+      position: sticky;
+      top: max(1rem, calc(50vh - 18rem));
+      max-width: none;
+      margin-right: -2rem;
+    }
+
+    .presentacion {
+      min-height: calc(100vh - 6rem);
+    }
+
+    .proyectos {
+      grid-column: 1;
+    }
+
+    article {
+      min-height: 62vh;
+      justify-content: center;
+      padding-bottom: 0;
+    }
+
+    .proyectos .captura {
+      display: none;
+    }
+  }
+</style>

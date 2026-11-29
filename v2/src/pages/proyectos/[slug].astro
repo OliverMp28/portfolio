@@ -1,0 +1,15 @@
+---
+import { proyectosDe, tieneFicha } from '@/data/proyectos';
+import Proyecto from '@/vistas/Proyecto.astro';
+
+export async function getStaticPaths() {
+  const proyectos = await proyectosDe('es');
+  return proyectos
+    .filter(tieneFicha)
+    .map((proyecto) => ({ params: { slug: proyecto.slug }, props: { proyecto } }));
+}
+
+const { proyecto } = Astro.props;
+---
+
+<Proyecto idioma="es" proyecto={proyecto} />

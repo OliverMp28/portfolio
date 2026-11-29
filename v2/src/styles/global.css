@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/*
+  Los colores salen de dos fotos de mi escritorio, la misma mesa de día y de
+  noche. light-dark() elige según color-scheme, que depende de data-tema.
+*/
+:root {
+  color-scheme: light dark;
+
+  --pared: light-dark(#e6e6e4, #2a110c);
+  --suelo: light-dark(#f3f3f1, #1f0b07);
+  --lama: light-dark(#d7d8d8, #31160f);
+  --riel: light-dark(#c3c5c6, #3a1b12);
+  --tinta: light-dark(#1c2230, #f7e6c9);
+  --tinta-suave: light-dark(#474e5f, #dcc09e);
+  --acento: light-dark(#10306b, #ffc40c);
+  --acento-canto: light-dark(#081c44, #b97807);
+  --sobre-acento: light-dark(#ffffff, #2a110c);
+  --borde: light-dark(#a3a6ac, #7a4528);
+
+  --luz-1: light-dark(transparent, #6d3610);
+  --luz-2: light-dark(transparent, #512410);
+  --luz-3: light-dark(transparent, #3b190e);
+
+  --mesa: light-dark(#a9632f, #7a3510);
+  --mesa-canto: light-dark(#7e451d, #4d1f0a);
+  --mesa-veta: light-dark(#97562a, #6b2d0d);
+  --soporte: light-dark(#8f4c22, #a5540f);
+  --soporte-oscuro: light-dark(#6f3917, #8a4310);
+
+  --luna: light-dark(#c4c1b8, #ffc40c);
+  --luna-sombra: light-dark(#a5a298, #ffc40c);
+  --crater: light-dark(#aeaba1, #f0ae05);
+
+  --portatil: light-dark(#2b303a, #14161c);
+  --portatil-base: light-dark(#4b515c, #232631);
+  --tecla: light-dark(#2b303a, #0e1a38);
+  --pantalla: #0f2b5c;
+  --pantalla-texto: #d6e2f5;
+  --barra: #0bb7d0;
+
+  --fuente: var(--fuente-recursive);
+  --ancho: 76rem;
+}
+
+[data-tema='dia'] {
+  color-scheme: light;
+}
+
+[data-tema='noche'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-acento: var(--acento);
+  --font-sans: var(--fuente-recursive);
+}
+
+@layer base {
+  html {
+    background: var(--suelo);
+    color: var(--tinta);
+    font-family: var(--fuente-recursive);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 750;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--acento);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .contenedor {
+    width: min(100% - 2.5rem, var(--ancho));
+    margin-inline: auto;
+  }
+
+  /* Los botones son teclas: tienen canto y se hunden al pulsar. */
+  .tecla {
+    display: inline-block;
+    padding: 0.6rem 1.1rem 0.5rem;
+    border: 2px solid var(--acento);
+    border-bottom-width: 5px;
+    border-radius: 0.5rem;
+    color: var(--tinta);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .tecla:hover {
+    color: var(--tinta);
+    background: color-mix(in srgb, var(--acento) 14%, transparent);
+  }
+
+  .tecla:active {
+    border-bottom-width: 2px;
+    margin-top: 3px;
+  }
+
+  .tecla-principal,
+  .tecla-principal:hover {
+    background: var(--acento);
+    border-color: var(--acento) var(--acento) var(--acento-canto);
+    color: var(--sobre-acento);
+  }
+
+  .prosa h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
+  }
+
+  .prosa p {
+    margin-bottom: 1.1rem;
+  }
+
+  .prosa code {
+    font-size: 0.92em;
+  }
+}
+
+/* Transición nativa entre páginas: sin JavaScript y compatible con la CSP. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

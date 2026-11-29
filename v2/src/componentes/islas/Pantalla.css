@@ -1,0 +1,96 @@
+.portatil-pantalla {
+  position: relative;
+  height: 100%;
+  color: var(--pantalla-texto);
+}
+
+.portatil-pantalla > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 160ms steps(3, end);
+}
+
+.portatil-pantalla > div[data-visible='true'] {
+  opacity: 1;
+}
+
+.portatil-pantalla .editor {
+  display: flex;
+  flex-direction: column;
+  background: var(--pantalla);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 2.9cqw;
+  line-height: 1.5;
+}
+
+.portatil-pantalla .pestana {
+  width: max-content;
+  padding: 0.35em 1.2em;
+  background: #163a78;
+}
+
+.portatil-pantalla pre {
+  flex: 1;
+  overflow: hidden;
+  padding: 1em 1.2em;
+  font: inherit;
+  font-weight: 400;
+}
+
+.portatil-pantalla .barra-estado {
+  padding: 0.1em 1.2em;
+  background: var(--barra);
+  color: #06283a;
+}
+
+.portatil-pantalla .clave {
+  color: #7fb8ff;
+}
+
+.portatil-pantalla .cadena {
+  color: #ffd05c;
+}
+
+.portatil-pantalla .nota {
+  color: #8fa6cc;
+}
+
+.portatil-pantalla .captura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.portatil-pantalla .buscador {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  height: 100%;
+  padding: 8cqw;
+  background: #eef0f1;
+  color: #1c2230;
+  font-size: 3.6cqw;
+}
+
+.portatil-pantalla .campo {
+  padding: 0.6em 1em;
+  border: 2px solid #1c2230;
+  border-radius: 0.4em;
+  background: #fff;
+}
+
+.portatil-pantalla .resultado {
+  height: 8cqw;
+  border-radius: 0.4em;
+  background: #cdd2d8;
+}
+
+.portatil-pantalla .resultado:nth-child(3) {
+  width: 82%;
+}
+
+.portatil-pantalla .resultado:nth-child(4) {
+  width: 91%;
+}
