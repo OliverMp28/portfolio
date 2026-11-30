@@ -1,16 +1,14 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import fotoOliver from '@/assets/fotos/oliver.jpg';
+import webInmobiliaria from '@/assets/inicios/inmobiliaria.jpg';
+import webPerfumes from '@/assets/inicios/perfumes.jpg';
+import Balda from '@/componentes/Balda.astro';
+import HechoCon from '@/componentes/HechoCon.astro';
+import Teclado from '@/componentes/Teclado.astro';
 import Escritorio from '@/componentes/escritorio/Escritorio.astro';
 import Pantalla, { type Captura } from '@/componentes/islas/Pantalla';
-import { inicios } from '@/data/inicios';
-import {
-  estudios,
-  experiencia,
-  herramientas,
-  idiomasHablados,
-  perfil,
-} from '@/data/perfil';
+import { estudios, experiencia, idiomasHablados, perfil } from '@/data/perfil';
 import { proyectosDe, tieneFicha } from '@/data/proyectos';
 import { usarTextos } from '@/i18n';
 import { ruta, type Idioma } from '@/i18n/rutas';
@@ -57,6 +55,34 @@ function enlaceA(slug: string) {
       : proyecto.data.web,
   };
 }
+
+const webs = { perfumes: webPerfumes, inmobiliaria: webInmobiliaria };
+
+const nombres = {
+  inicios: { es: 'El primer Daino', en: 'The first Daino' },
+  portfolio: { es: 'Este portfolio', en: 'This portfolio' },
+  calculadora: { es: 'Calculadora', en: 'Calculator' },
+  wordpress: { es: 'Dos webs de clientes', en: 'Two client websites' },
+};
+function origenDe(slug: string) {
+  const { titulo, href } = enlaceA(slug);
+  return { nombre: titulo, href: href ?? '#proyectos' };
+}
+const origenes = {
+  vout: origenDe('vout'),
+  daino: origenDe('daino'),
+  'portal-inmobiliario': origenDe('portal-inmobiliario'),
+  'ahorro-tranquilo': origenDe('ahorro-tranquilo'),
+  portfolio: {
+    nombre: nombres.portfolio[idioma],
+    href: 'https://github.com/OliverMp28/portfolio',
+  },
+  'primer-daino': { nombre: nombres.inicios[idioma], href: '#inicios' },
+  tout: { nombre: 'Tout', href: '#inicios' },
+  calculadora: { nombre: nombres.calculadora[idioma], href: '#inicios' },
+  stellargia: { nombre: 'Stellargia', href: '#inicios' },
+  wordpress: { nombre: nombres.wordpress[idioma], href: '#experiencia' },
+};
 
 // Lo que se ve en el portátil es el código real del interruptor.
 const fuente = codigoLampara.replaceAll('\r\n', '\n');
@@ -135,7 +161,9 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
               </div>
               <div>
                 <dt>{t.proyectos.tecnologias}</dt>
-                <dd>{proyecto.data.tecnologias.join(', ')}</dd>
+                <dd>
+                  <HechoCon lista={proyecto.data.tecnologias} />
+                </dd>
               </div>
               <div>
                 <dt>{t.proyectos.estadoEtiqueta}</dt>
@@ -172,12 +200,47 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     <section class="contenedor bloque" aria-labelledby="titulo-otros">
       <h2 id="titulo-otros">{t.proyectos.otros}</h2>
       {otros.map(({ data }) => (
-        <p class="otro">
-          <a href={data.web}>{data.titulo}</a>. {data.resumen}
-        </p>
+        <div class="otro">
+          {data.captura && (
+            <a href={data.web} class="marco" tabindex="-1" aria-hidden="true">
+              <Image
+                src={data.captura}
+                alt=""
+                widths={[400, 700, 1000]}
+                sizes="(min-width: 64rem) 32rem, 92vw"
+                loading="lazy"
+              />
+            </a>
+          )}
+          <div class="ficha">
+            <h3>{data.titulo}</h3>
+            <p class="resumen">{data.resumen}</p>
+            <HechoCon lista={data.tecnologias} />
+            <p class="enlaces">
+              {data.web && (
+                <a href={data.web}>
+                  {t.proyectos.probar}
+                  <span class="sr-only">: {data.titulo}</span>
+                </a>
+              )}
+              {data.codigo && (
+                <a href={data.codigo}>
+                  {t.proyectos.codigo}
+                  <span class="sr-only">: {data.titulo}</span>
+                </a>
+              )}
+            </p>
+          </div>
+        </div>
       ))}
     </section>
   )}
+
+  <section class="contenedor bloque" id="herramientas" aria-labelledby="titulo-tec">
+    <h2 id="titulo-tec">{t.teclado.titulo}</h2>
+    <p class="intro">{t.teclado.intro}</p>
+    <Teclado idioma={idioma} origenes={origenes} />
+  </section>
 
   <section class="contenedor bloque" id="experiencia" aria-labelledby="titulo-exp">
     <h2 id="titulo-exp">{t.experiencia.titulo}</h2>
@@ -189,6 +252,19 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             <h3>{puesto.puesto[idioma]}</h3>
             <p class="dato">{puesto.empresa[idioma]}</p>
             <p>{puesto.texto[idioma]}</p>
+            {puesto.webs && (
+              <div class="webs">
+                {puesto.webs.map(({ imagen, alt }) => (
+                  <Image
+                    src={webs[imagen]}
+                    alt={alt[idioma]}
+                    widths={[300, 600]}
+                    sizes="(min-width: 48rem) 19rem, 45vw"
+                    loading="lazy"
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </li>
       ))}
@@ -226,6 +302,8 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             </li>
           ))}
         </ul>
+      </div>
+      <div>
         <h3>{t.sobreMi.idiomas}</h3>
         <ul>
           {idiomasHablados.map((hablado) => (
@@ -233,51 +311,13 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
           ))}
         </ul>
       </div>
-      <div>
-        <h3>{t.sobreMi.herramientas}</h3>
-        <ul>
-          {herramientas.map(({ grupo, lista }) => (
-            <li>
-              {grupo[idioma]}
-              <span class="dato">{lista.join(', ')}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   </section>
 
-  <section class="contenedor bloque" aria-labelledby="titulo-inicios">
+  <section class="contenedor bloque" id="inicios" aria-labelledby="titulo-inicios">
     <h2 id="titulo-inicios">{t.inicios.titulo}</h2>
-    <p class="otro">{t.inicios.texto}</p>
-    <ol class="inicios">
-      {inicios.map(({ ano, lista }) => (
-        <li>
-          <p class="ano">{ano}</p>
-          <ul>
-            {lista.map(({ titulo, texto, codigo: repo, hoy }) => {
-              const actual = hoy && enlaceA(hoy);
-              return (
-                <li>
-                  <strong>{titulo[idioma]}.</strong> {texto[idioma]}{' '}
-                  {actual && (
-                    <>
-                      {t.inicios.hoy} <a href={actual.href}>{actual.titulo}</a>.{' '}
-                    </>
-                  )}
-                  {repo && (
-                    <a href={repo}>
-                      {t.inicios.codigo}
-                      <span class="sr-only">: {titulo[idioma]}</span>
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </li>
-      ))}
-    </ol>
+    <p>{t.inicios.texto}</p>
+    <Balda idioma={idioma} actuales={{ daino: origenes.daino, vout: origenes.vout }} />
   </section>
 
   <section class="contenedor bloque" id="contacto" aria-labelledby="titulo-contacto">
@@ -454,7 +494,41 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
   }
 
   .otro {
-    max-width: 42rem;
+    display: grid;
+    gap: 1.25rem 3rem;
+    align-items: center;
+  }
+
+  .marco img {
+    width: 100%;
+    height: auto;
+    border: clamp(7px, 1vw, 11px) solid var(--portatil);
+    border-radius: 0.6rem;
+  }
+
+  .ficha {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 30rem;
+  }
+
+  .ficha h3 {
+    font-size: 1.75rem;
+  }
+
+  .webs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .webs img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--riel);
+    border-top: 0.6rem solid var(--riel);
+    border-radius: 0.35rem;
   }
 
   .lista {
@@ -520,38 +594,8 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     display: block;
   }
 
-  .dos ul + h3 {
-    margin-top: 2rem;
-  }
-
-  .inicios {
-    display: grid;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  .inicios > li {
-    display: grid;
-    gap: 0.5rem 2.5rem;
-  }
-
-  .ano {
-    color: var(--acento);
-    font-size: 1.9rem;
-    font-variation-settings: 'CASL' 0.5;
-    font-weight: 750;
-    line-height: 1.1;
-  }
-
-  .inicios ul {
-    display: grid;
-    gap: 0.9rem;
-    max-width: 40rem;
-    color: var(--tinta-texto);
-  }
-
-  .inicios a {
-    color: var(--tinta);
+  .intro {
+    margin-bottom: 1.5rem;
   }
 
   .correo {
@@ -563,8 +607,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
   }
 
   @media (min-width: 48rem) {
-    .lista li,
-    .inicios > li {
+    .lista li {
       grid-template-columns: 13rem 1fr;
     }
 
@@ -578,6 +621,10 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
   }
 
   @media (min-width: 64rem) {
+    .otro {
+      grid-template-columns: minmax(0, 32rem) 1fr;
+    }
+
     .reparto {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       grid-template-rows: auto auto;

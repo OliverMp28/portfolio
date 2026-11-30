@@ -45,7 +45,7 @@ const enlaces = [
         data-lampara
         aria-pressed="false"
         aria-label={t.lampara}
-        hidden
+        data-espera
       >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <circle cx="12" cy="12" r="10" class="disco"></circle>
@@ -107,8 +107,7 @@ const enlaces = [
   }
 
   /* Sin JavaScript no se ve, pero su hueco se reserva para que nada salte. */
-  .luna[hidden] {
-    display: grid !important;
+  .luna[data-espera] {
     visibility: hidden;
   }
 

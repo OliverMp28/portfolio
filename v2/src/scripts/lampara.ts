@@ -33,6 +33,7 @@ function pulsar() {
 for (const boton of interruptores) {
   boton.addEventListener('click', pulsar);
   boton.hidden = false;
+  delete boton.dataset['espera'];
 }
 
 reflejar();

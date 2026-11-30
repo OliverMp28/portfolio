@@ -7,5 +7,6 @@ estado: produccion
 rol: The whole project.
 tecnologias: [Astro, React, TypeScript]
 web: https://ahorro-tranquilo.vercel.app
+captura: ../../../assets/proyectos/ahorro-tranquilo.png
 codigo: https://github.com/OliverMp28/ahorro-tranquilo
 ---

@@ -1,6 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Cara from '@/componentes/islas/Cara';
+import Frases from '@/componentes/Frases.astro';
+import compas from '@/data/compas.json';
+import Trazos from '@/componentes/Trazos.astro';
+import { teclaDe } from '@/data/tecnologias';
+import HechoCon from '@/componentes/HechoCon.astro';
 import Compas from '@/componentes/Compas.astro';
 import type { Proyecto } from '@/data/proyectos';
 import { usarTextos } from '@/i18n';
@@ -16,6 +22,9 @@ interface Props {
 const { idioma, proyecto } = Astro.props;
 const t = usarTextos(idioma);
 const { data, slug } = proyecto;
+const { dino, salto, agachado, cactus, ptero } = compas.dibujos;
+const dibujos = { dino, salto, agachado, cactus, ptero };
+const iconos = data.tecnologias.flatMap((nombre) => teclaDe(nombre)?.id ?? []);
 const { Content } = await render(proyecto);
 ---
 
@@ -25,6 +34,7 @@ const { Content } = await render(proyecto);
   titulo={`${data.titulo}, ${perfil.nombreCorto}`}
   descripcion={data.resumen}
 >
+  <Trazos ids={iconos} />
   <article>
     <header>
       <div class="contenedor">
@@ -45,21 +55,7 @@ const { Content } = await render(proyecto);
             )}
           </p>
         )}
-        {data.frase && (
-          <figure>
-            <figcaption class="sr-only">{t.proyectos.fraseEtiqueta}</figcaption>
-            <ul class="frase">
-              {data.frase.map(({ texto, nota, semantica }) => (
-                <li class:list={{ semantica }}>
-                  <span class="trozo" lang="es">
-                    {texto}
-                  </span>
-                  <span class="nota">{nota}</span>
-                </li>
-              ))}
-            </ul>
-          </figure>
-        )}
+        {data.frases && <Frases idioma={idioma} frases={data.frases} />}
       </div>
     </header>
 
@@ -85,7 +81,12 @@ const { Content } = await render(proyecto);
         </div>
         <div>
           <dt>{t.proyectos.tecnologias}</dt>
-          <dd>{data.tecnologias.join(', ')}</dd>
+          <dd>
+            <HechoCon
+              lista={data.tecnologias}
+              portada={ruta(idioma, { tipo: 'inicio' })}
+            />
+          </dd>
         </div>
         <div>
           <dt>{t.proyectos.estadoEtiqueta}</dt>
@@ -93,8 +94,13 @@ const { Content } = await render(proyecto);
         </div>
       </dl>
       {slug === 'daino' && (
-        <div class="compas">
+        <div class="pieza">
           <Compas idioma={idioma} />
+        </div>
+      )}
+      {slug === 'vout' && (
+        <div class="pieza">
+          <Cara client:visible textos={t.cara} dibujos={dibujos} />
         </div>
       )}
       <div class="prosa">
@@ -146,44 +152,6 @@ const { Content } = await render(proyecto);
     margin-top: 1.5rem;
   }
 
-  /* Cada trozo de la frase lleva debajo lo que el buscador ha entendido. */
-  .frase {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem 0.9rem;
-    margin-top: 3rem;
-  }
-
-  .frase li {
-    display: grid;
-    gap: 0.5rem;
-    align-content: start;
-  }
-
-  .trozo {
-    padding-bottom: 0.3rem;
-    border-bottom: 5px solid var(--subrayado);
-    font-size: clamp(1.4rem, 1rem + 2vw, 2.1rem);
-    font-variation-settings: 'CASL' 1;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-
-  .nota {
-    color: var(--tinta-suave);
-    font-size: 0.95rem;
-    line-height: 1.3;
-  }
-
-  .semantica .trozo {
-    border-bottom-color: var(--acento);
-  }
-
-  .semantica .nota {
-    color: var(--tinta);
-    font-weight: 650;
-  }
-
   .captura {
     width: 100%;
     max-width: 60rem;
@@ -209,7 +177,7 @@ const { Content } = await render(proyecto);
     line-height: 1.4;
   }
 
-  .compas {
+  .pieza {
     padding-bottom: 4rem;
   }
 

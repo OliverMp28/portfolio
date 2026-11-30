@@ -34,19 +34,25 @@ test('el portátil enseña el código de la lámpara y luego el proyecto que se 
 }) => {
   test.skip(isMobile, 'En móvil las capturas van dentro de cada proyecto.');
   await page.goto('/');
-  await expect(page.locator('.editor')).toHaveAttribute('data-visible', 'true');
-  await expect(page.locator('.editor pre')).toContainText('function pulsar()');
-  await expect(page.locator('.editor pre')).toContainText('recordar(encendida)');
+  await expect(page.locator('.portatil-pantalla .editor')).toHaveAttribute(
+    'data-visible',
+    'true',
+  );
+  await expect(page.locator('.portatil-pantalla .editor pre')).toContainText(
+    'function pulsar()',
+  );
+  await expect(page.locator('.portatil-pantalla .editor pre')).toContainText(
+    'recordar(encendida)',
+  );
 
   // Las capturas aparecen cuando la isla está viva.
-  await expect(page.locator('.captura[data-visible]')).toHaveCount(3);
+  await expect(page.locator('.portatil-pantalla .captura[data-visible]')).toHaveCount(3);
   const daino = page.locator('[data-proyecto="daino"]');
   await daino.getByRole('link').first().focus();
   await expect(daino).toHaveAttribute('data-activo', '');
-  await expect(page.locator('.captura[data-visible="true"] img')).toHaveAttribute(
-    'src',
-    /daino/,
-  );
+  await expect(
+    page.locator('.portatil-pantalla .captura[data-visible="true"] img'),
+  ).toHaveAttribute('src', /daino/);
 });
 
 test('en móvil no se descarga React', async ({ page, isMobile }) => {

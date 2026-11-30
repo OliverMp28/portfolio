@@ -1,4 +1,5 @@
-@import 'tailwindcss';
+/* Solo se miran las clases de src/: en public/ está la versión de 2025. */
+@import 'tailwindcss' source('..');
 
 /*
   La mesa y la lámpara salen de dos fotos de mi escritorio, de día y de noche.
@@ -40,6 +41,13 @@
   --portatil: light-dark(#2a312f, #090f0d);
   --portatil-base: light-dark(#4b5451, #2a3a35);
   --tecla: light-dark(#2a312f, #15201c);
+
+  /* Teclas del teclado grande. */
+  --tecla-cara: light-dark(#323a38, #18241f);
+  --tecla-canto: light-dark(#1d2321, #0b120f);
+  --tecla-borde: light-dark(#262d2b, #22332c);
+  --tecla-tinta: light-dark(#e6ebe8, #d8dfd9);
+  --tecla-encendida: #f3dba3;
 
   /* La pantalla está encendida de día y de noche. */
   --pantalla: #152723;

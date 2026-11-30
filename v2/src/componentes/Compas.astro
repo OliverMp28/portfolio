@@ -16,7 +16,7 @@ const t = usarTextos(Astro.props.idioma);
 const porSegundo = 100;
 const celda = 2;
 const margen = 120;
-const suelo = 104;
+const suelo = 122;
 const ancho = margen + compas.duracion * porSegundo + 20;
 
 const x = (segundo: number) => margen + segundo * porSegundo;
@@ -36,29 +36,63 @@ const obstaculos = compas.obstaculos.map(({ t: segundo, tipo }) => {
   };
 });
 
-const dino = compas.dibujos.dino;
+const { dino, agachado } = compas.dibujos;
+const xDino = 8;
 const tiempos = compas.tiempos
   .map((segundo) => `M${x(segundo)} ${suelo + 10}v${enCompas.has(segundo) ? 26 : 12}`)
   .join('');
 ---
 
-<figure>
-  <div class="tira" role="region" aria-label={t.compas.etiqueta} tabindex="0">
-    <svg viewBox={`0 0 ${ancho} 144`} role="img" aria-label={t.compas.alt}>
-      <path
-        class="dino"
-        d={dino.d}
-        transform={`translate(8 ${suelo - dino.alto * celda}) scale(${celda})`}
-      ></path>
+<figure data-compas>
+  <div class="tira" data-tira role="region" aria-label={t.compas.etiqueta} tabindex="0">
+    <svg viewBox={`0 0 ${ancho} 164`} role="img" aria-label={t.compas.alt}>
+      <g
+        class="corredor"
+        data-corredor
+        data-postura="corre"
+        data-desfase={margen - xDino - (dino.ancho * celda) / 2}
+      >
+        <path
+          class="corre"
+          d={dino.d}
+          transform={`translate(${xDino} ${suelo - dino.alto * celda}) scale(${celda})`}
+        ></path>
+        <path
+          class="se-agacha"
+          d={agachado.d}
+          transform={`translate(${xDino - 4} ${suelo - agachado.alto * celda}) scale(${celda})`}
+        ></path>
+      </g>
       {obstaculos.map(({ d, clase, donde }) => (
         <path class={clase} d={d} transform={donde} />
       ))}
       <path class="suelo" d={`M0 ${suelo + 1}H${ancho}`}></path>
       <path class="tiempos" d={tiempos}></path>
+      <path
+        class="marcador"
+        data-marcador
+        data-visible="false"
+        d={`M${margen} ${suelo + 4}v36`}
+      ></path>
     </svg>
   </div>
+  <button
+    type="button"
+    class="tecla"
+    data-pulso
+    data-tocar={t.compas.tocar}
+    data-parar={t.compas.parar}
+    aria-pressed="false"
+    hidden
+  >
+    {t.compas.tocar}
+  </button>
   <figcaption>{t.compas.pie}</figcaption>
 </figure>
+
+<script>
+  import '@/scripts/pulso';
+</script>
 
 <style>
   .tira {
@@ -70,8 +104,31 @@ const tiempos = compas.tiempos
     min-width: 50rem;
   }
 
-  .dino {
+  .corredor {
     fill: var(--tinta);
+  }
+
+  .se-agacha,
+  .corredor[data-postura='agachado'] .corre {
+    display: none;
+  }
+
+  .corredor[data-postura='agachado'] .se-agacha {
+    display: inline;
+  }
+
+  .marcador {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 5;
+  }
+
+  .marcador[data-visible='false'] {
+    display: none;
+  }
+
+  button {
+    margin-top: 1rem;
   }
 
   .salto {

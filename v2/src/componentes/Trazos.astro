@@ -1,0 +1,27 @@
+---
+import { trazos } from '@/componentes/iconos';
+
+interface Props {
+  ids: string[];
+}
+---
+
+<svg class="trazos" aria-hidden="true">
+  {Astro.props.ids.map((id) => {
+    const trazo = trazos[id];
+    if (!trazo) throw new Error(`Falta el icono de ${id}`);
+    return (
+      <symbol id={`icono-${id}`} viewBox="0 0 24 24">
+        <path d={trazo} fill-rule={id === 'playwright' ? 'evenodd' : undefined} />
+      </symbol>
+    );
+  })}
+</svg>
+
+<style>
+  .trazos {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+</style>

@@ -26,14 +26,16 @@ const proyectos = defineCollection({
       /** Sin captura, el portátil dibuja un buscador. */
       captura: image().optional(),
       capturaAlt: z.string().optional(),
-      /** Una frase de ejemplo, en español, con lo que entiende el buscador de cada trozo. */
-      frase: z
+      /** Frases de los tests del buscador, en español, y lo que entiende de cada trozo. */
+      frases: z
         .array(
-          z.object({
-            texto: z.string(),
-            nota: z.string(),
-            semantica: z.boolean().default(false),
-          }),
+          z.array(
+            z.object({
+              texto: z.string(),
+              nota: z.string(),
+              semantica: z.boolean().default(false),
+            }),
+          ),
         )
         .optional(),
     }),

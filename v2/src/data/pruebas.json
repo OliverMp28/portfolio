@@ -1,0 +1,74 @@
+{
+  "typescript": {
+    "archivo": "resources/js/hooks/use-iframe-handshake.ts",
+    "enlace": "https://github.com/OliverMp28/vout/blob/b687c131c483bd89bd6473181b916a9aa133c8ae/resources/js/hooks/use-iframe-handshake.ts#L334-L339"
+  },
+  "javascript": {
+    "archivo": "resources/js/game/systems/physics.js",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/resources/js/game/systems/physics.js#L156-L159"
+  },
+  "react": {
+    "archivo": "src/islas/Calculadora.tsx",
+    "enlace": "https://github.com/OliverMp28/ahorro-tranquilo/blob/9220696e5abb92a4c7fb8e309aa7931e464c0ba3/src/islas/Calculadora.tsx#L54-L63"
+  },
+  "inertia": {
+    "archivo": "app/Http/Controllers/Admin/AdminDashboardController.php",
+    "enlace": "https://github.com/OliverMp28/vout/blob/b687c131c483bd89bd6473181b916a9aa133c8ae/app/Http/Controllers/Admin/AdminDashboardController.php#L29-L35"
+  },
+  "astro": {
+    "archivo": "v2/src/vistas/Inicio.astro",
+    "enlace": "https://github.com/OliverMp28/portfolio/blob/59aa5f32ac923215620f5981300d6de1d3f2363a/v2/src/vistas/Inicio.astro#L95-L101"
+  },
+  "tailwind": {
+    "archivo": "src/styles/global.css",
+    "enlace": "https://github.com/OliverMp28/ahorro-tranquilo/blob/9220696e5abb92a4c7fb8e309aa7931e464c0ba3/src/styles/global.css#L35-L41"
+  },
+  "pixijs": {
+    "archivo": "resources/js/game/shaders/skyShader.js",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/resources/js/game/shaders/skyShader.js#L41-L43"
+  },
+  "webaudio": {
+    "archivo": "resources/js/game/audio/AudioEngine.js",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/resources/js/game/audio/AudioEngine.js#L373-L381"
+  },
+  "php": {
+    "archivo": "app/Core/Router.php",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/app/Core/Router.php#L90-L94"
+  },
+  "laravel": {
+    "archivo": "app/Http/Controllers/OAuth/JwksController.php",
+    "enlace": "https://github.com/OliverMp28/vout/blob/b687c131c483bd89bd6473181b916a9aa133c8ae/app/Http/Controllers/OAuth/JwksController.php#L24-L32"
+  },
+  "python": {
+    "archivo": "analyzer/daino_analyzer/beats.py",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/analyzer/daino_analyzer/beats.py#L245-L252"
+  },
+  "mariadb": {
+    "archivo": "analyzer/daino_analyzer/jobs.py",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/analyzer/daino_analyzer/jobs.py#L75-L77"
+  },
+  "docker": {
+    "archivo": "docker-compose.yml",
+    "enlace": "https://github.com/OliverMp28/daino/blob/0f602e94eba18d8582bf5ded4266d8461da45cde/docker-compose.yml#L51-L58"
+  },
+  "github-actions": {
+    "archivo": ".github/workflows/ci.yml",
+    "enlace": "https://github.com/OliverMp28/portfolio/blob/59aa5f32ac923215620f5981300d6de1d3f2363a/.github/workflows/ci.yml#L37-L42"
+  },
+  "playwright": {
+    "archivo": "v2/tests/escritorio.spec.ts",
+    "enlace": "https://github.com/OliverMp28/portfolio/blob/59aa5f32ac923215620f5981300d6de1d3f2363a/v2/tests/escritorio.spec.ts#L52-L61"
+  },
+  "vitest": {
+    "archivo": "src/lib/motor-financiero.test.ts",
+    "enlace": "https://github.com/OliverMp28/ahorro-tranquilo/blob/9220696e5abb92a4c7fb8e309aa7931e464c0ba3/src/lib/motor-financiero.test.ts#L36-L41"
+  },
+  "mediapipe": {
+    "archivo": "resources/js/workers/gesture-detector.worker.ts",
+    "enlace": "https://github.com/OliverMp28/vout/blob/b687c131c483bd89bd6473181b916a9aa133c8ae/resources/js/workers/gesture-detector.worker.ts#L121-L132"
+  },
+  "java": {
+    "archivo": "src/interfacesgraficas2/Aplicacion.java",
+    "enlace": "https://github.com/OliverMp28/calculadora-java/blob/19dcdceec72bf9365632722ff763a29ecb1fc461/src/interfacesgraficas2/Aplicacion.java#L529-L535"
+  }
+}

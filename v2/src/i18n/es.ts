@@ -30,12 +30,20 @@ export const es = {
     codigo: 'Ver el código',
     otros: 'También está publicado',
     estadoEtiqueta: 'Estado',
-    fraseEtiqueta: 'Lo que entiende el buscador de una frase',
+    fraseEtiqueta: 'Elige una frase para ver lo que entiende el buscador',
     volver: 'Todos los proyectos',
     rol: 'Mi parte',
     tecnologias: 'Hecho con',
     estado: { produccion: 'En producción', desarrollo: 'En desarrollo' },
     busqueda: 'depa de 3 dormitorios cerca de parques',
+  },
+  teclado: {
+    titulo: 'Con qué trabajo',
+    intro: 'Pulsa una tecla y verás dónde la he usado. Cada punto es un proyecto.',
+    uno: 'proyecto',
+    varios: 'proyectos',
+    archivo: 'Ver en GitHub',
+    tambien: 'También uso a diario:',
   },
   experiencia: { titulo: 'Experiencia' },
   sobreMi: {
@@ -51,9 +59,12 @@ export const es = {
   },
   inicios: {
     titulo: 'Por dónde empecé',
-    texto:
-      'Lo primero que hice, en orden. Dos de estos proyectos acabaron siendo Daino y Vout.',
+    texto: 'Arrastra cada pantalla para ver en qué se convirtió.',
     hoy: 'Hoy es',
+    ahora: 'Hoy',
+    comparar: 'Comparar',
+    altCalculadora: 'La calculadora en marcha, con botones de números y operaciones.',
+    altStellargia: 'Pantalla de inicio de Stellargia, con un planeta con anillo.',
     codigo: 'Ver el código',
   },
   cv: {
@@ -62,7 +73,26 @@ export const es = {
       'Experiencia, proyectos, estudios y herramientas de Oliver Llauca, desarrollador full stack en Almería. También en PDF.',
     descargar: 'Descargar en PDF',
   },
+  cara: {
+    cejas: 'Levantar las cejas',
+    boca: 'Abrir la boca',
+    caraAlt: 'Una cara dibujada con puntos y líneas, como la ve MediaPipe.',
+    aviso:
+      'Es un dibujo a cámara lenta y no usa tu cámara. En Vout, el gesto se detecta en unos 75 milisegundos.',
+    pasos: [
+      { nombre: 'Cámara', texto: 'Un fotograma, que no sale del dispositivo' },
+      { nombre: 'Web Worker', texto: 'MediaPipe mide la cara sin parar el juego' },
+      { nombre: 'Acción', texto: 'El gesto se convierte en una tecla' },
+      { nombre: 'Juego', texto: 'Recibe la tecla y responde' },
+    ],
+    acciones: {
+      cejas: { accion: 'BrowRaise: barra espaciadora', juego: 'Daino salta' },
+      boca: { accion: 'MouthOpen: flecha abajo', juego: 'Daino se agacha' },
+    },
+  },
   compas: {
+    tocar: 'Escuchar el pulso',
+    parar: 'Parar',
     etiqueta: 'Doce segundos de un nivel de Daino',
     alt: 'Un dinosaurio en píxeles ante once obstáculos, cada uno colocado encima de un tiempo de la canción.',
     pie: 'Doce segundos de un nivel real. Debajo están los tiempos de la canción, y los largos abren compás. Los cactus se saltan y ante los pterodáctilos hay que agacharse.',

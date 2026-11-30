@@ -1,0 +1,399 @@
+---
+/*
+  El portátil visto de cerca: cada tecla es una tecnología y la pantalla enseña
+  en qué proyectos la usé. Son radios nativos, así que funciona con las flechas, con
+  lector de pantalla y sin JavaScript. Cada pantalla va dentro de su tecla y
+  :has() la muestra. La altura está reservada para que nada salte.
+*/
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import calculadora from '@/assets/inicios/calculadora.png';
+import primerDaino from '@/assets/inicios/daino-2023.png';
+import webPerfumes from '@/assets/inicios/perfumes.jpg';
+import portfolio from '@/assets/inicios/portfolio.png';
+import stellargia from '@/assets/inicios/stellargia.png';
+import tout from '@/assets/inicios/tout-2024.jpg';
+import ahorro from '@/assets/proyectos/ahorro-tranquilo.png';
+import daino from '@/assets/proyectos/daino.png';
+import vout from '@/assets/proyectos/vout.png';
+import Icono from '@/componentes/Icono.astro';
+import Trazos from '@/componentes/Trazos.astro';
+import { pruebaDe, tambienUso, tecnologias, type Origen } from '@/data/tecnologias';
+import { usarTextos } from '@/i18n';
+import type { Idioma } from '@/i18n/rutas';
+
+interface Props {
+  idioma: Idioma;
+  /** Nombre y enlace de cada sitio donde se usó algo. */
+  origenes: Record<Origen, { nombre: string; href: string }>;
+}
+
+const { idioma, origenes } = Astro.props;
+const t = usarTextos(idioma);
+/** Sin captura, se dibuja el buscador. */
+const capturas: Record<Origen, ImageMetadata | null> = {
+  vout,
+  daino,
+  'portal-inmobiliario': null,
+  'ahorro-tranquilo': ahorro,
+  portfolio,
+  'primer-daino': primerDaino,
+  tout,
+  calculadora,
+  stellargia,
+  wordpress: webPerfumes,
+};
+const enteras: Origen[] = ['calculadora', 'stellargia'];
+const primera = tecnologias[0]?.id;
+---
+
+<Trazos ids={tecnologias.map(({ id }) => id)} />
+<fieldset class="portatil">
+  <legend class="sr-only">{t.teclado.titulo}</legend>
+  <div class="base" aria-hidden="true"></div>
+  {tecnologias.map(({ id, nombre, fila, usos }) => {
+    const prueba = pruebaDe(id);
+    return (
+      <div class="par">
+        <label class:list={['pieza', `fila-${fila}`]}>
+          <input
+            type="radio"
+            name="tecnologia"
+            id={`tec-${id}`}
+            value={id}
+            checked={id === primera}
+            autocomplete="off"
+            data-tecla
+          />
+          <Icono id={id} />
+          <span class="nombre">{nombre}</span>
+          <span class="puntos" aria-hidden="true">
+            {usos.map(() => (
+              <i />
+            ))}
+          </span>
+          <span class="sr-only">
+            , {usos.length} {usos.length === 1 ? t.teclado.uno : t.teclado.varios}
+          </span>
+        </label>
+
+        <div class="pantalla">
+          <div class="cabeza">
+            <p class="titulo">
+              <Icono id={id} />
+              {nombre}
+            </p>
+            {prueba && (
+              <a href={prueba.enlace}>
+                {t.teclado.archivo}
+                <span class="sr-only">: {prueba.archivo}</span>
+              </a>
+            )}
+          </div>
+          <ul class="tira">
+            {usos.map(({ donde, texto }) => {
+              const captura = capturas[donde];
+              return (
+                <li>
+                  <a href={origenes[donde].href}>
+                    {captura ? (
+                      <Image
+                        class:list={['mini', { entera: enteras.includes(donde) }]}
+                        src={captura}
+                        alt=""
+                        widths={[320, 640]}
+                        sizes="18rem"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span class="mini buscador" aria-hidden="true">
+                        <span>{t.proyectos.busqueda}</span>
+                        <i />
+                        <i />
+                      </span>
+                    )}
+                    {origenes[donde].nombre}
+                  </a>
+                  <p>{texto[idioma]}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    );
+  })}
+</fieldset>
+<p class="tambien">
+  {t.teclado.tambien} {tambienUso.join(', ')}.
+</p>
+
+<script>
+  import '@/scripts/tecla-enlazada';
+</script>
+
+<style>
+  .portatil {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto;
+    column-gap: clamp(0.3rem, 1vw, 0.6rem);
+    padding: 0 clamp(0.6rem, 2vw, 1.75rem) clamp(0.9rem, 2vw, 1.75rem);
+    scroll-margin-top: 1rem;
+  }
+
+  .par {
+    display: contents;
+  }
+
+  /* El cuerpo del portátil, detrás de las teclas. */
+  .base {
+    position: absolute;
+    inset: 4rem 0 0;
+    z-index: -1;
+    border-radius: 0 0 1.25rem 1.25rem;
+    background: var(--portatil-base);
+  }
+
+  .pantalla {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    display: none;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 22.5rem;
+    margin-inline: calc(-1 * clamp(0.6rem, 2vw, 1.75rem));
+    margin-bottom: 1.1rem;
+    border: clamp(8px, 1.2vw, 16px) solid var(--portatil);
+    border-radius: 1rem 1rem 0 0;
+    background: var(--pantalla);
+    color: var(--pantalla-texto);
+  }
+
+  .par:has(:checked) .pantalla {
+    display: grid;
+  }
+
+  .cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: 0.8rem 1rem 0;
+  }
+
+  .cabeza a {
+    color: var(--pantalla-cadena);
+    font-size: 0.92rem;
+  }
+
+  .titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 700;
+  }
+
+  /* Si no caben, los proyectos se deslizan de lado. */
+  .tira {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.8rem 1rem 1rem;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+  }
+
+  .tira li {
+    flex: 0 0 11.5rem;
+    scroll-snap-align: start;
+  }
+
+  .tira a {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--pantalla-texto);
+    font-weight: 650;
+    text-decoration-color: transparent;
+  }
+
+  .tira a:hover {
+    color: var(--pantalla-cadena);
+  }
+
+  .tira :focus-visible,
+  .cabeza :focus-visible {
+    outline-color: var(--pantalla-cadena);
+  }
+
+  .tira p {
+    color: var(--pantalla-nota);
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .mini {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.35rem;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .entera {
+    background: var(--pantalla-pestana);
+    object-fit: contain;
+  }
+
+  .buscador {
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    background: #eef0ef;
+    color: #1b2522;
+    font-size: 0.66rem;
+    font-weight: 500;
+  }
+
+  .buscador span {
+    padding: 0.35rem 0.5rem;
+    border: 2px solid #1b2522;
+    border-radius: 0.3rem;
+    background: #fff;
+  }
+
+  .buscador i {
+    height: 0.9rem;
+    border-radius: 0.25rem;
+    background: #cdd4d0;
+  }
+
+  /* Teclas con canto: las de los botones, en pequeño. */
+  .pieza {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.3rem;
+    --alto: 4.6rem;
+    min-height: var(--alto);
+    margin-bottom: 0.45rem;
+    padding: 0.5rem 0.2rem 0.35rem;
+    border: 1px solid var(--tecla-borde);
+    border-bottom: 5px solid var(--tecla-canto);
+    border-radius: 0.55rem;
+    background: var(--tecla-cara);
+    color: var(--tecla-tinta);
+    cursor: pointer;
+  }
+
+  .pieza :global(svg) {
+    font-size: 1.45rem;
+  }
+
+  .pieza input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .nombre {
+    font-size: clamp(0.66rem, 2.7vw, 0.85rem);
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .puntos {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .puntos i {
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.65;
+  }
+
+  .pieza:hover {
+    color: var(--tecla-encendida);
+  }
+
+  .pieza:has(:checked) {
+    min-height: calc(var(--alto) - 3px);
+    margin-top: 3px;
+    border-color: var(--tecla-encendida);
+    border-bottom-width: 2px;
+    color: var(--tecla-encendida);
+  }
+
+  .pieza:has(:checked) .nombre {
+    font-weight: 700;
+  }
+
+  .pieza:has(:focus-visible) {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  .tambien {
+    margin-top: 1rem;
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 48rem) {
+    .portatil {
+      grid-template-columns: repeat(17, minmax(0, 1fr));
+    }
+
+    .pieza {
+      grid-column: span 2;
+      --alto: 5.2rem;
+    }
+
+    /* Cada fila empieza media tecla más adentro, como en un teclado. */
+    .fila-1 {
+      grid-row: 2;
+    }
+    .fila-2 {
+      grid-row: 3;
+      translate: 50%;
+    }
+    .fila-3 {
+      grid-row: 4;
+      translate: 100%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pantalla {
+      min-height: 23rem;
+    }
+
+    .cabeza {
+      padding: 1.2rem 1.5rem 0;
+    }
+
+    .titulo {
+      font-size: 1.6rem;
+    }
+
+    .tira {
+      gap: 1.5rem;
+      padding: 1rem 1.5rem 1.4rem;
+    }
+
+    .tira li {
+      flex: 0 1 14.5rem;
+      min-width: 12rem;
+    }
+  }
+</style>

@@ -32,12 +32,20 @@ export const en: Textos = {
     codigo: 'See the code',
     otros: 'Also published',
     estadoEtiqueta: 'Status',
-    fraseEtiqueta: 'What the search engine understands from a sentence',
+    fraseEtiqueta: 'Choose a sentence to see what the search engine understands',
     volver: 'All projects',
     rol: 'My part',
     tecnologias: 'Built with',
     estado: { produccion: 'In production', desarrollo: 'In development' },
     busqueda: 'three-bedroom flat near parks',
+  },
+  teclado: {
+    titulo: 'What I work with',
+    intro: 'Press a key to see where I have used it. Each dot is a project.',
+    uno: 'project',
+    varios: 'projects',
+    archivo: 'See on GitHub',
+    tambien: 'Also part of my day:',
   },
   experiencia: { titulo: 'Experience' },
   sobreMi: {
@@ -53,9 +61,12 @@ export const en: Textos = {
   },
   inicios: {
     titulo: 'Where I started',
-    texto:
-      'The first things I made, in order. Two of them ended up becoming Daino and Vout.',
+    texto: 'Drag each screen to see what it became.',
     hoy: 'Today it is',
+    ahora: 'Today',
+    comparar: 'Compare',
+    altCalculadora: 'The calculator running, with number and operator buttons.',
+    altStellargia: 'Stellargia start screen, with a ringed planet.',
     codigo: 'See the code',
   },
   cv: {
@@ -64,7 +75,29 @@ export const en: Textos = {
       'Experience, projects, education and tools of Oliver Llauca, full stack developer in Almería, Spain. Also available as a PDF.',
     descargar: 'Download as PDF',
   },
+  cara: {
+    cejas: 'Raise eyebrows',
+    boca: 'Open mouth',
+    caraAlt: 'A face drawn with dots and lines, the way MediaPipe sees it.',
+    aviso:
+      'This is a slow-motion drawing and it does not use your camera. In Vout, the gesture is detected in about 75 milliseconds.',
+    pasos: [
+      { nombre: 'Camera', texto: 'One frame, which stays on the device' },
+      {
+        nombre: 'Web Worker',
+        texto: 'MediaPipe measures the face without stopping the game',
+      },
+      { nombre: 'Action', texto: 'The gesture becomes a key' },
+      { nombre: 'Game', texto: 'It receives the key and responds' },
+    ],
+    acciones: {
+      cejas: { accion: 'BrowRaise: space bar', juego: 'Daino jumps' },
+      boca: { accion: 'MouthOpen: down arrow', juego: 'Daino ducks' },
+    },
+  },
   compas: {
+    tocar: 'Hear the beat',
+    parar: 'Stop',
     etiqueta: 'Twelve seconds of a Daino level',
     alt: 'A pixel dinosaur facing eleven obstacles, each one placed on a beat of the song.',
     pie: 'Twelve seconds of a real level. Below are the beats of the song, and the long ones open a bar. You jump over the cacti and duck under the pterodactyls.',

@@ -26,16 +26,18 @@ Si hay otro `pnpm preview` abierto, los tests no arrancan: se para con `pnpm exe
 
 ## Dónde está cada cosa
 
-| Quiero cambiar                        | Está en                                     |
-| ------------------------------------- | ------------------------------------------- |
-| Datos, experiencia, estudios, jornada | `src/data/perfil.ts`                        |
-| Textos de la interfaz                 | `src/i18n/es.ts` y `src/i18n/en.ts`         |
-| Un proyecto                           | `src/content/proyectos/{es,en}/*.md`        |
-| El CV                                 | `src/data/perfil.ts` y luego `pnpm generar` |
-| Los primeros proyectos                | `src/data/inicios.ts`                       |
-| Colores                               | `src/styles/global.css`                     |
-| El dibujo del escritorio              | `src/componentes/escritorio/`               |
-| Qué se ve en la pantalla del portátil | `src/componentes/islas/Pantalla.tsx`        |
+| Quiero cambiar                        | Está en                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------ |
+| Datos, experiencia, estudios, jornada | `src/data/perfil.ts`                                                     |
+| Textos de la interfaz                 | `src/i18n/es.ts` y `src/i18n/en.ts`                                      |
+| Un proyecto                           | `src/content/proyectos/{es,en}/*.md`                                     |
+| El CV                                 | `src/data/perfil.ts` y luego `pnpm generar`                              |
+| Los primeros proyectos                | `src/data/inicios.ts`                                                    |
+| El teclado de tecnologías             | `src/data/tecnologias.ts` y `src/data/pruebas.json` (enlaces por commit) |
+| Las frases del buscador               | `frases`, en `portal-inmobiliario.md`                                    |
+| Colores                               | `src/styles/global.css`                                                  |
+| El dibujo del escritorio              | `src/componentes/escritorio/`                                            |
+| Qué se ve en la pantalla del portátil | `src/componentes/islas/Pantalla.tsx`                                     |
 
 Un proyecto existe en los dos idiomas con el mismo nombre de archivo. Con `publicada: false` sale en la portada pero no tiene página propia.
 
@@ -53,17 +55,16 @@ Un proyecto existe en los dos idiomas con el mismo nombre de archivo. Con `publi
 
 - aviso de versión archivada y `noindex`;
 - el botón del CV descarga el actual;
-- la fecha de salida de Creative Quality, que estaba mal;
+- la fecha de salida y la duración en Creative Quality, que estaban mal, y sin su base de datos;
 - sin los enlaces de descarga de programas, y el de Daino va al código actual;
 - dos imágenes que no existían y solo las que se usan.
 
 ## Publicar en Vercel
 
-1. En **Settings, Build and Deployment**: Root Directory `v2`, framework Astro.
-2. En **Environment Variables**: `ENABLE_EXPERIMENTAL_COREPACK` con valor `1`, en todos los entornos. Así usa la versión exacta de pnpm.
-3. Con eso, cada push a `v2` crea una vista previa. Se fusiona en `main` cuando esté bien.
+Root Directory `v2` y framework Astro. Cada push a `v2` crea una vista previa y cada push a `main` publica.
 
-Conviene probar allí `/V1`, `/v1/` y los PDF, y mirar las cabeceras con `curl -I`: en local no se aplican.
+- **pnpm:** `vercel.json` instala y compila con `corepack pnpm`. La variable `ENABLE_EXPERIMENTAL_COREPACK` no sirve aquí, porque busca `packageManager` en la raíz del repositorio.
+- **`/V1`:** es una reescritura y no una redirección. Vercel no distingue mayúsculas en las redirecciones y también saltaría en `/v1/`.
 
 ## La letra
 

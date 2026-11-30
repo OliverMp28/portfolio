@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { colorear } from '../colorear';
 import './Pantalla.css';
 
 export interface Captura {
@@ -14,25 +15,16 @@ interface Props {
   busqueda: string;
 }
 
-const sintaxis =
-  /\b(function|const|for|of|if|try|catch|return)\b|('[^']*')|(\/\/[^\n]*)/g;
-
-/** Colorea lo justo para que el código se lea como código. */
-function colorear(codigo: string): ReactNode[] {
-  const partes: ReactNode[] = [];
-  let hasta = 0;
-  for (const m of codigo.matchAll(sintaxis)) {
-    partes.push(codigo.slice(hasta, m.index));
-    const clase = m[1] ? 'clave' : m[2] ? 'cadena' : 'nota';
-    partes.push(
-      <span key={m.index} className={clase}>
-        {m[0]}
-      </span>,
-    );
-    hasta = m.index + m[0].length;
-  }
-  partes.push(codigo.slice(hasta));
-  return partes;
+function pintar(codigo: string): ReactNode[] {
+  return colorear(codigo).map(({ texto, clase }, i) =>
+    clase ? (
+      <span key={i} className={clase}>
+        {texto}
+      </span>
+    ) : (
+      texto
+    ),
+  );
 }
 
 const sinCambios = () => () => undefined;
@@ -94,7 +86,7 @@ export default function Pantalla({ capturas, codigo, archivo, busqueda }: Props)
     <div className="portatil-pantalla">
       <div className="editor" data-visible={activo === null} aria-hidden="true">
         <p className="pestana">{archivo}</p>
-        <pre>{colorear(codigo)}</pre>
+        <pre>{pintar(codigo)}</pre>
         <p className="barra-estado">main</p>
       </div>
       {viva &&

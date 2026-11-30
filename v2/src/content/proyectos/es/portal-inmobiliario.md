@@ -10,12 +10,20 @@ tipo: ficha
 estado: desarrollo
 rol: Frontend, parte del backend, el buscador y el despliegue, en un equipo de tres.
 tecnologias: [Laravel, PostgreSQL, React, TypeScript]
-frase:
-  - { texto: depa, nota: departamento }
-  - { texto: de 3 dormitorios, nota: tres o más }
-  - { texto: en miraflres, nota: 'Miraflores, Lima' }
-  - { texto: hasta S/ 250 mil, nota: precio máximo }
-  - { texto: cerca de parques, nota: por significado, semantica: true }
+frases:
+  - - { texto: depa, nota: departamento }
+    - { texto: de 3 dormitorios, nota: tres o más }
+    - { texto: en miraflres, nota: 'Miraflores, Lima' }
+    - { texto: hasta S/ 250 mil, nota: precio máximo }
+    - { texto: cerca de parques, nota: por significado, semantica: true }
+  - - { texto: alquiler, nota: tipo de operación }
+    - { texto: de depa, nota: departamento }
+    - { texto: amoblado, nota: por significado, semantica: true }
+    - { texto: en Surco, nota: Santiago de Surco }
+    - { texto: máx $800, nota: 'dólares, pasados a soles' }
+  - - { texto: depa, nota: departamento }
+    - { texto: con cochera y piscina, nota: dos comodidades }
+    - { texto: cerca del mar, nota: por significado, semantica: true }
 ---
 
 ## El problema

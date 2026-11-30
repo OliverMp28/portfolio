@@ -10,12 +10,20 @@ tipo: ficha
 estado: desarrollo
 rol: Frontend, part of the backend, the search engine and deployment, in a team of three.
 tecnologias: [Laravel, PostgreSQL, React, TypeScript]
-frase:
-  - { texto: depa, nota: 'slang for flat' }
-  - { texto: de 3 dormitorios, nota: three bedrooms or more }
-  - { texto: en miraflres, nota: 'Miraflores, Lima' }
-  - { texto: hasta S/ 250 mil, nota: maximum price }
-  - { texto: cerca de parques, nota: 'near parks, by meaning', semantica: true }
+frases:
+  - - { texto: depa, nota: 'slang for flat' }
+    - { texto: de 3 dormitorios, nota: three bedrooms or more }
+    - { texto: en miraflres, nota: 'Miraflores, Lima' }
+    - { texto: hasta S/ 250 mil, nota: maximum price }
+    - { texto: cerca de parques, nota: 'near parks, by meaning', semantica: true }
+  - - { texto: alquiler, nota: 'to rent' }
+    - { texto: de depa, nota: 'slang for flat' }
+    - { texto: amoblado, nota: 'furnished, by meaning', semantica: true }
+    - { texto: en Surco, nota: Santiago de Surco }
+    - { texto: máx $800, nota: 'dollars, converted to soles' }
+  - - { texto: depa, nota: 'slang for flat' }
+    - { texto: con cochera y piscina, nota: 'two amenities: parking and pool' }
+    - { texto: cerca del mar, nota: 'near the sea, by meaning', semantica: true }
 ---
 
 ## The problem

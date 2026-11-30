@@ -1,0 +1,51 @@
+---
+/* Tecnologías con icono. Cada una abre su tecla en el teclado de la portada. */
+import Icono from '@/componentes/Icono.astro';
+import { teclaDe } from '@/data/tecnologias';
+
+interface Props {
+  lista: string[];
+  /** Dirección de la portada, o nada si ya se está en ella. */
+  portada?: string;
+}
+
+const { lista, portada = '' } = Astro.props;
+---
+
+<ul>
+  {lista.map((nombre) => {
+    const tecla = teclaDe(nombre);
+    return (
+      <li>
+        {tecla ? (
+          <a href={`${portada}#tec-${tecla.id}`}>
+            <Icono id={tecla.id} />
+            {nombre}
+          </a>
+        ) : (
+          nombre
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.1rem;
+    text-decoration-color: transparent;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

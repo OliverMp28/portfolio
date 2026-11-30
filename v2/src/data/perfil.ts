@@ -31,6 +31,8 @@ export interface Puesto {
   puesto: Traducido;
   periodo: Traducido;
   texto: Traducido;
+  /** Capturas que se enseñan en la portada. */
+  webs?: { imagen: 'perfumes' | 'inmobiliaria'; alt: Traducido }[];
 }
 
 export const experiencia: Puesto[] = [
@@ -42,8 +44,8 @@ export const experiencia: Puesto[] = [
       en: 'March 2024 to September 2025',
     },
     texto: {
-      es: 'Entré en prácticas y me quedé como programador. Trabajé en Time Laboris, sobre todo en el backend con PHP y MySQL, y también en la interfaz.',
-      en: 'I joined as an intern and stayed on as a developer. I worked on Time Laboris, mostly on the backend with PHP and MySQL, and also on the interface.',
+      es: 'Entré en prácticas y me quedé como programador. Trabajé en Time Laboris, sobre todo en el backend con PHP y bases de datos SQL, y también en la interfaz.',
+      en: 'I joined as an intern and stayed on as a developer. I worked on Time Laboris, mostly on the backend with PHP and SQL databases, and also on the interface.',
     },
   },
   {
@@ -57,6 +59,22 @@ export const experiencia: Puesto[] = [
       es: 'Una tienda de perfumes con WooCommerce y la web de un agente inmobiliario. Traté directamente con los dos clientes.',
       en: 'A perfume shop with WooCommerce and a website for a real estate agent. I dealt directly with both clients.',
     },
+    webs: [
+      {
+        imagen: 'perfumes',
+        alt: {
+          es: 'Portada de la tienda de perfumes árabes.',
+          en: 'Home page of the Arabian perfume shop.',
+        },
+      },
+      {
+        imagen: 'inmobiliaria',
+        alt: {
+          es: 'Portada de la web inmobiliaria, con su buscador.',
+          en: 'Home page of the real estate website, with its search bar.',
+        },
+      },
+    ],
   },
   {
     empresa: { es: 'Portal inmobiliario', en: 'Real estate portal' },

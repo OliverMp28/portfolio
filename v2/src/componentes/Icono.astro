@@ -1,0 +1,18 @@
+---
+/* Usa un trazo de <Trazos />, que va una sola vez por página. */
+interface Props {
+  id: string;
+}
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  <use href={`#icono-${Astro.props.id}`}></use>
+</svg>
+
+<style>
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+</style>

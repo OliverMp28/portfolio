@@ -1,0 +1,170 @@
+.cara-demo {
+  display: grid;
+  gap: 1.75rem 4rem;
+  align-items: center;
+}
+
+.cara-demo .cara-lado {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.cara-demo .cara {
+  width: min(100%, 15rem);
+  justify-self: center;
+  overflow: visible;
+}
+
+.cara-demo .malla {
+  fill: none;
+  stroke: var(--subrayado);
+  stroke-width: 1;
+}
+
+.cara-demo .contorno {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 1.5;
+}
+
+.cara-demo .puntos {
+  fill: var(--tinta-suave);
+}
+
+.cara-demo .rasgo {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cara-demo .pupila {
+  fill: var(--tinta);
+}
+
+.cara-demo .cejas {
+  transition: transform 140ms ease-out;
+}
+
+.cara-demo .boca {
+  fill: var(--acento);
+  transform: scaleY(0.12);
+  transform-origin: 100px 178px;
+  transition: transform 140ms ease-out;
+}
+
+.cara-demo[data-gesto='cejas'] .cejas {
+  transform: translateY(-13px);
+}
+
+.cara-demo[data-gesto='cejas'] .cejas .rasgo {
+  stroke: var(--acento);
+}
+
+.cara-demo[data-gesto='cejas'] .cejas .puntos {
+  fill: var(--acento);
+}
+
+.cara-demo[data-gesto='boca'] .boca {
+  transform: scaleY(1);
+}
+
+.cara-demo .cara-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cara-demo .camino {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cara-demo .camino li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 0.35rem 0 0.35rem 1rem;
+  border-left: 5px solid var(--subrayado);
+  color: var(--tinta-suave);
+  line-height: 1.35;
+}
+
+.cara-demo .camino li[data-encendido='true'] {
+  border-left-color: var(--acento);
+  color: var(--tinta);
+}
+
+.cara-demo .juego {
+  width: 100%;
+  max-width: 28rem;
+  overflow: hidden;
+}
+
+.cara-demo .suelo {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 2;
+}
+
+.cara-demo .corredor {
+  fill: var(--tinta);
+}
+
+/* Sin animación, el dinosaurio se queda en lo alto. */
+.cara-demo .corredor.saltando {
+  transform: translateY(-58px);
+}
+
+.cara-demo .obstaculo.salto {
+  fill: var(--compas-salto);
+}
+
+.cara-demo .obstaculo.agachado {
+  fill: var(--compas-agachado);
+}
+
+.cara-demo .aviso {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cara-demo .corredor.saltando {
+    animation: cara-salto 900ms both;
+  }
+
+  .cara-demo .obstaculo {
+    animation: cara-pasa 900ms linear both;
+  }
+}
+
+@keyframes cara-salto {
+  0%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(-58px);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes cara-pasa {
+  from {
+    transform: translateX(260px);
+  }
+  to {
+    transform: translateX(-260px);
+  }
+}
+
+@media (min-width: 56rem) {
+  .cara-demo {
+    grid-template-columns: 20rem minmax(0, 32rem);
+  }
+}

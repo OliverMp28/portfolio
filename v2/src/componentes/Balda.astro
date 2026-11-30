@@ -1,0 +1,331 @@
+---
+/*
+  Lo primero que hice, sobre una balda de la misma madera que la mesa. Los dos
+  monitores comparan aquel proyecto con el de hoy.
+*/
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import calculadora from '@/assets/inicios/calculadora.png';
+import dainoAntes from '@/assets/inicios/daino-2023.png';
+import stellargia from '@/assets/inicios/stellargia.png';
+import toutAntes from '@/assets/inicios/tout-2024.jpg';
+import voutHoy from '@/assets/inicios/vout-hoy.jpg';
+import dainoHoy from '@/assets/proyectos/daino.png';
+import { inicios, type Inicio } from '@/data/inicios';
+import { usarTextos } from '@/i18n';
+import type { Idioma } from '@/i18n/rutas';
+
+interface Props {
+  idioma: Idioma;
+  actuales: Record<'daino' | 'vout', { nombre: string; href: string }>;
+}
+
+const { idioma, actuales } = Astro.props;
+const t = usarTextos(idioma);
+
+const comparaciones: Partial<
+  Record<Inicio['id'], { antes: ImageMetadata; despues: ImageMetadata }>
+> = {
+  daino: { antes: dainoAntes, despues: dainoHoy },
+  tout: { antes: toutAntes, despues: voutHoy },
+};
+const anchos = [400, 640, 960];
+const tamanos = '(min-width: 64rem) 30rem, 92vw';
+---
+
+<ol class="balda">
+  {inicios.map(({ id, ano, titulo, texto, codigo, hoy }) => {
+    const comparacion = comparaciones[id];
+    const actual = hoy && actuales[hoy];
+    return (
+      <li class={id}>
+        <div class="sitio">
+          {comparacion && actual && (
+            <div class="monitor">
+              <div class="comparador" data-comparador>
+                <Image
+                  src={comparacion.antes}
+                  alt={`${titulo[idioma]}, ${ano}`}
+                  widths={anchos}
+                  sizes={tamanos}
+                  loading="lazy"
+                />
+                <Image
+                  class="despues"
+                  src={comparacion.despues}
+                  alt={`${actual.nombre}, ${t.inicios.ahora.toLowerCase()}`}
+                  widths={anchos}
+                  sizes={tamanos}
+                  loading="lazy"
+                />
+                <span class="marca antes" aria-hidden="true">
+                  {ano}
+                </span>
+                <span class="marca hoy" aria-hidden="true">
+                  {t.inicios.ahora}
+                </span>
+                <span class="tirador" aria-hidden="true" />
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  autocomplete="off"
+                  aria-label={`${t.inicios.comparar} ${titulo[idioma]} (${ano}), ${actual.nombre}`}
+                />
+              </div>
+              <span class="pie-monitor" aria-hidden="true" />
+            </div>
+          )}
+          {id === 'calculadora' && (
+            <Image
+              class="ventana"
+              src={calculadora}
+              alt={t.inicios.altCalculadora}
+              width={230}
+              densities={[1, 1.5]}
+              loading="lazy"
+            />
+          )}
+          {id === 'stellargia' && (
+            <Image
+              class="movil"
+              src={stellargia}
+              alt={t.inicios.altStellargia}
+              width={180}
+              densities={[1, 2]}
+              loading="lazy"
+            />
+          )}
+        </div>
+        <div class="rotulo">
+          <h3>
+            {titulo[idioma]}
+            <span class="ano">{ano}</span>
+          </h3>
+          <p>{texto[idioma]}</p>
+          <p class="enlaces">
+            {actual && (
+              <span>
+                {t.inicios.hoy} <a href={actual.href}>{actual.nombre}</a>
+              </span>
+            )}
+            {codigo && (
+              <a href={codigo}>
+                {t.inicios.codigo}
+                <span class="sr-only">: {titulo[idioma]}</span>
+              </a>
+            )}
+          </p>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<script>
+  import '@/scripts/comparador';
+</script>
+
+<style>
+  .balda {
+    --hueco: clamp(1rem, 2.5vw, 2rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem var(--hueco);
+    margin-top: 2rem;
+  }
+
+  li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 2.4rem;
+  }
+
+  .daino,
+  .tout {
+    grid-column: 1 / -1;
+  }
+
+  /* Cada objeto pisa su trozo de tabla; juntos hacen la balda. */
+  .sitio {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+  }
+
+  .sitio::after {
+    content: '';
+    position: absolute;
+    inset: 100% calc(var(--hueco) / -2) auto;
+    height: 1.25rem;
+    border-bottom: 0.45rem solid var(--mesa-canto);
+    background: var(--mesa);
+  }
+
+  .monitor {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .comparador {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: clamp(7px, 1vw, 11px) solid var(--portatil);
+    border-radius: 0.6rem;
+    outline: 1px solid var(--riel);
+    background: var(--portatil);
+  }
+
+  .comparador img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .despues {
+    clip-path: inset(0 0 0 var(--corte, 50%));
+  }
+
+  .marca {
+    position: absolute;
+    bottom: 0.5rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 0.3rem;
+    background: #0c1512;
+    color: #f0ede3;
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+
+  .antes {
+    left: 0.5rem;
+  }
+
+  .hoy {
+    right: 0.5rem;
+  }
+
+  .tirador {
+    position: absolute;
+    inset-block: 0;
+    left: var(--corte, 50%);
+    width: 4px;
+    margin-left: -2px;
+    background: #f3dba3;
+  }
+
+  .tirador::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 4px solid #f3dba3;
+    border-radius: 50%;
+    background: #16241f;
+    translate: -50% -50%;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .comparador:has(:focus-visible) {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+  }
+
+  .pie-monitor {
+    width: 34%;
+    height: clamp(1.4rem, 3vw, 2.4rem);
+    background: var(--portatil);
+    clip-path: polygon(
+      38% 0,
+      62% 0,
+      66% 78%,
+      100% 78%,
+      100% 100%,
+      0 100%,
+      0 78%,
+      34% 78%
+    );
+  }
+
+  .ventana {
+    width: min(100%, 10.5rem);
+    height: auto;
+    border: 1px solid var(--riel);
+    border-bottom: 0;
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+
+  .movil {
+    width: min(86%, 8.5rem);
+    height: auto;
+    border: 7px solid var(--portatil);
+    border-bottom-width: 12px;
+    border-radius: 1.1rem 1.1rem 0.9rem 0.9rem;
+  }
+
+  .rotulo {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    font-size: 1.2rem;
+  }
+
+  .ano {
+    color: var(--acento);
+    font-weight: 650;
+  }
+
+  .rotulo p {
+    color: var(--tinta-texto);
+    line-height: 1.45;
+  }
+
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+
+  .enlaces a {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    .balda {
+      grid-template-columns: 5fr 5fr 2.3fr 2.3fr;
+    }
+
+    .daino,
+    .tout {
+      grid-column: auto;
+    }
+  }
+</style>
