@@ -27,7 +27,7 @@
 .portatil-pantalla .pestana {
   width: max-content;
   padding: 0.35em 1.2em;
-  background: #163a78;
+  background: var(--pantalla-pestana);
 }
 
 .portatil-pantalla pre {
@@ -40,20 +40,20 @@
 
 .portatil-pantalla .barra-estado {
   padding: 0.1em 1.2em;
-  background: var(--barra);
-  color: #06283a;
+  background: var(--pantalla-barra);
+  color: #0c1a15;
 }
 
 .portatil-pantalla .clave {
-  color: #7fb8ff;
+  color: var(--pantalla-clave);
 }
 
 .portatil-pantalla .cadena {
-  color: #ffd05c;
+  color: var(--pantalla-cadena);
 }
 
 .portatil-pantalla .nota {
-  color: #8fa6cc;
+  color: var(--pantalla-nota);
 }
 
 .portatil-pantalla .captura img {
@@ -69,14 +69,14 @@
   gap: 4cqw;
   height: 100%;
   padding: 8cqw;
-  background: #eef0f1;
-  color: #1c2230;
+  background: #eef0ef;
+  color: #1b2522;
   font-size: 3.6cqw;
 }
 
 .portatil-pantalla .campo {
   padding: 0.6em 1em;
-  border: 2px solid #1c2230;
+  border: 2px solid #1b2522;
   border-radius: 0.4em;
   background: #fff;
 }
@@ -84,7 +84,7 @@
 .portatil-pantalla .resultado {
   height: 8cqw;
   border-radius: 0.4em;
-  background: #cdd2d8;
+  background: #cdd4d0;
 }
 
 .portatil-pantalla .resultado:nth-child(3) {

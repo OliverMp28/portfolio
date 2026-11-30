@@ -1,6 +1,10 @@
 ---
 titulo: Daino
-resumen: A game where every level is a song. My own analyser listens to the MP3 and places the obstacles to its rhythm.
+gancho: Every level is a song.
+resumen: A running and jumping game in the browser. My own analyser listens to the MP3 and places the obstacles to its rhythm.
+detalle:
+  clave: One piece of code places the obstacles.
+  texto: It is the same file in the browser and on the server, with no second version to maintain.
 orden: 2
 tipo: ficha
 publicada: false

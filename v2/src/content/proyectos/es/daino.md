@@ -1,6 +1,10 @@
 ---
 titulo: Daino
-resumen: Un juego en el que cada nivel es una canción. Un analizador propio escucha el MP3 y coloca los obstáculos a su ritmo.
+gancho: Cada nivel es una canción.
+resumen: Un juego de correr y saltar en el navegador. Un analizador propio escucha el MP3 y coloca los obstáculos a su ritmo.
+detalle:
+  clave: Un solo código para colocar los obstáculos.
+  texto: Es el mismo archivo en el navegador y en el servidor, sin una segunda versión que mantener.
 orden: 2
 tipo: ficha
 publicada: false

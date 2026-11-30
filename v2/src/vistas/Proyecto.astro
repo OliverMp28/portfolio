@@ -28,24 +28,42 @@ const { Content } = await render(proyecto);
     <header>
       <div class="contenedor">
         <h1>{data.titulo}</h1>
+        {data.gancho && <p class="gancho">{data.gancho}</p>}
         <p class="resumen">{data.resumen}</p>
-        <p class="acciones">
-          {data.web && (
-            <a class="tecla tecla-principal" href={data.web}>
-              {t.proyectos.probar}
-            </a>
-          )}
-          {data.codigo && (
-            <a class="tecla" href={data.codigo}>
-              {t.proyectos.codigo}
-            </a>
-          )}
-        </p>
+        {(data.web ?? data.codigo) && (
+          <p class="acciones">
+            {data.web && (
+              <a class="tecla tecla-principal" href={data.web}>
+                {t.proyectos.probar}
+              </a>
+            )}
+            {data.codigo && (
+              <a class="tecla" href={data.codigo}>
+                {t.proyectos.codigo}
+              </a>
+            )}
+          </p>
+        )}
+        {data.frase && (
+          <figure>
+            <figcaption class="sr-only">{t.proyectos.fraseEtiqueta}</figcaption>
+            <ul class="frase">
+              {data.frase.map(({ texto, nota, semantica }) => (
+                <li class:list={{ semantica }}>
+                  <span class="trozo" lang="es">
+                    {texto}
+                  </span>
+                  <span class="nota">{nota}</span>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        )}
       </div>
     </header>
 
     {data.captura && (
-      <div class="contenedor">
+      <div class="contenedor con-captura">
         <Image
           class="captura"
           src={data.captura}
@@ -58,7 +76,7 @@ const { Content } = await render(proyecto);
       </div>
     )}
 
-    <div class="contenedor cuerpo">
+    <div class="contenedor">
       <dl>
         <div>
           <dt>{t.proyectos.rol}</dt>
@@ -67,6 +85,10 @@ const { Content } = await render(proyecto);
         <div>
           <dt>{t.proyectos.tecnologias}</dt>
           <dd>{data.tecnologias.join(', ')}</dd>
+        </div>
+        <div>
+          <dt>{t.proyectos.estadoEtiqueta}</dt>
+          <dd>{t.proyectos.estado[data.estado]}</dd>
         </div>
       </dl>
       <div class="prosa">
@@ -83,23 +105,77 @@ const { Content } = await render(proyecto);
 <style>
   header {
     background: var(--pared);
-    padding-block: clamp(1.5rem, 6vh, 4rem) 6rem;
+    padding-block: clamp(1.5rem, 6vh, 4rem) 3.5rem;
+  }
+
+  header:has(+ .con-captura) {
+    padding-bottom: 6.5rem;
   }
 
   h1 {
     font-size: clamp(2.8rem, 2rem + 4vw, 5rem);
   }
 
+  .gancho {
+    max-width: 34rem;
+    margin-top: 1rem;
+    font-size: clamp(1.45rem, 1.2rem + 1.2vw, 2.1rem);
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
   .resumen {
     max-width: 38rem;
-    margin-block: 1rem 1.5rem;
-    font-size: 1.25rem;
+    margin-top: 1rem;
+    color: var(--tinta-texto);
+    font-size: 1.15rem;
   }
 
   .acciones {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Cada trozo de la frase lleva debajo lo que el buscador ha entendido. */
+  .frase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 0.9rem;
+    margin-top: 3rem;
+  }
+
+  .frase li {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .trozo {
+    padding-bottom: 0.3rem;
+    border-bottom: 5px solid var(--subrayado);
+    font-size: clamp(1.4rem, 1rem + 2vw, 2.1rem);
+    font-variation-settings: 'CASL' 1;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .nota {
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .semantica .trozo {
+    border-bottom-color: var(--acento);
+  }
+
+  .semantica .nota {
+    color: var(--tinta);
+    font-weight: 650;
   }
 
   .captura {
@@ -111,41 +187,30 @@ const { Content } = await render(proyecto);
     border-radius: 0.75rem;
   }
 
-  .cuerpo {
-    display: grid;
-    gap: 2rem 4rem;
-    padding-block: 2.5rem;
-  }
-
   dl {
     display: grid;
-    gap: 1.25rem;
-    align-content: start;
+    gap: 1.25rem 3rem;
+    padding-block: 2.5rem 3.5rem;
   }
 
   dt {
-    font-weight: 700;
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
   }
 
   dd {
-    color: var(--tinta-suave);
-  }
-
-  .prosa {
-    max-width: 42rem;
-  }
-
-  .prosa :global(h2:first-child) {
-    margin-top: 0;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .volver {
-    padding-bottom: 2rem;
+    padding-block: 3rem 2rem;
   }
 
   @media (min-width: 64rem) {
-    .cuerpo {
-      grid-template-columns: 15rem 1fr;
+    dl {
+      grid-template-columns: 2fr 2fr 1fr;
+      max-width: 60rem;
     }
   }
 </style>

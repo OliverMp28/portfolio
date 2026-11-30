@@ -3,7 +3,14 @@ import { getImage, Image } from 'astro:assets';
 import fotoOliver from '@/assets/fotos/oliver.jpg';
 import Escritorio from '@/componentes/escritorio/Escritorio.astro';
 import Pantalla, { type Captura } from '@/componentes/islas/Pantalla';
-import { estudios, experiencia, herramientas, perfil } from '@/data/perfil';
+import { inicios } from '@/data/inicios';
+import {
+  estudios,
+  experiencia,
+  herramientas,
+  idiomasHablados,
+  perfil,
+} from '@/data/perfil';
 import { proyectosDe, tieneFicha } from '@/data/proyectos';
 import { usarTextos } from '@/i18n';
 import { ruta, type Idioma } from '@/i18n/rutas';
@@ -38,6 +45,18 @@ const capturas: Captura[] = await Promise.all(
     };
   }),
 );
+
+/** Enlace a un proyecto actual: su página si la tiene, o la web publicada. */
+function enlaceA(slug: string) {
+  const proyecto = proyectos.find((p) => p.slug === slug);
+  if (!proyecto) throw new Error(`No existe el proyecto ${slug}`);
+  return {
+    titulo: proyecto.data.titulo,
+    href: tieneFicha(proyecto)
+      ? ruta(idioma, { tipo: 'proyecto', slug })
+      : proyecto.data.web,
+  };
+}
 
 // Lo que se ve en el portátil es el código real del interruptor.
 const fuente = codigoLampara.replaceAll('\r\n', '\n');
@@ -98,12 +117,28 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
                 loading="lazy"
               />
             )}
+            {proyecto.data.gancho && <p class="gancho">{proyecto.data.gancho}</p>}
             <p class="resumen">{proyecto.data.resumen}</p>
-            <p class="dato">{proyecto.data.rol}</p>
-            <p class="dato">
-              {t.proyectos.estado[proyecto.data.estado]}. {t.proyectos.tecnologias}{' '}
-              {proyecto.data.tecnologias.join(', ')}.
-            </p>
+            {proyecto.data.detalle && (
+              <p class="resumen">
+                <strong>{proyecto.data.detalle.clave}</strong>{' '}
+                {proyecto.data.detalle.texto}
+              </p>
+            )}
+            <dl>
+              <div>
+                <dt>{t.proyectos.rol}</dt>
+                <dd>{proyecto.data.rol}</dd>
+              </div>
+              <div>
+                <dt>{t.proyectos.tecnologias}</dt>
+                <dd>{proyecto.data.tecnologias.join(', ')}</dd>
+              </div>
+              <div>
+                <dt>{t.proyectos.estadoEtiqueta}</dt>
+                <dd>{t.proyectos.estado[proyecto.data.estado]}</dd>
+              </div>
+            </dl>
             <p class="enlaces">
               {tieneFicha(proyecto) && (
                 <a href={ruta(idioma, { tipo: 'proyecto', slug: proyecto.slug })}>
@@ -188,6 +223,12 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             </li>
           ))}
         </ul>
+        <h3>{t.sobreMi.idiomas}</h3>
+        <ul>
+          {idiomasHablados.map((hablado) => (
+            <li>{hablado[idioma]}</li>
+          ))}
+        </ul>
       </div>
       <div>
         <h3>{t.sobreMi.herramientas}</h3>
@@ -201,6 +242,39 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
         </ul>
       </div>
     </div>
+  </section>
+
+  <section class="contenedor bloque" aria-labelledby="titulo-inicios">
+    <h2 id="titulo-inicios">{t.inicios.titulo}</h2>
+    <p class="otro">{t.inicios.texto}</p>
+    <ol class="inicios">
+      {inicios.map(({ ano, lista }) => (
+        <li>
+          <p class="ano">{ano}</p>
+          <ul>
+            {lista.map(({ titulo, texto, codigo: repo, hoy }) => {
+              const actual = hoy && enlaceA(hoy);
+              return (
+                <li>
+                  <strong>{titulo[idioma]}.</strong> {texto[idioma]}{' '}
+                  {actual && (
+                    <>
+                      {t.inicios.hoy} <a href={actual.href}>{actual.titulo}</a>.{' '}
+                    </>
+                  )}
+                  {repo && (
+                    <a href={repo}>
+                      {t.inicios.codigo}
+                      <span class="sr-only">: {titulo[idioma]}</span>
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="contenedor bloque" id="contacto" aria-labelledby="titulo-contacto">
@@ -314,8 +388,43 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     color: var(--acento);
   }
 
+  /* Cuatro voces: el gancho, la explicación, lo que destaca y los datos. */
+  .gancho {
+    font-size: clamp(1.3rem, 1.15rem + 0.7vw, 1.6rem);
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
   .resumen {
-    font-size: 1.15rem;
+    color: var(--tinta-texto);
+  }
+
+  strong {
+    color: var(--tinta);
+    font-weight: 700;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+  }
+
+  dt {
+    color: var(--tinta-suave);
+  }
+
+  dd {
+    color: var(--tinta-texto);
   }
 
   .dato {
@@ -405,6 +514,40 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     display: block;
   }
 
+  .dos ul + h3 {
+    margin-top: 2rem;
+  }
+
+  .inicios {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .inicios > li {
+    display: grid;
+    gap: 0.5rem 2.5rem;
+  }
+
+  .ano {
+    color: var(--acento);
+    font-size: 1.9rem;
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 750;
+    line-height: 1.1;
+  }
+
+  .inicios ul {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 40rem;
+    color: var(--tinta-texto);
+  }
+
+  .inicios a {
+    color: var(--tinta);
+  }
+
   .correo {
     margin-block: 0.75rem 1.25rem;
     font-size: clamp(1.25rem, 1rem + 1.8vw, 2rem);
@@ -414,7 +557,8 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
   }
 
   @media (min-width: 48rem) {
-    .lista li {
+    .lista li,
+    .inicios > li {
       grid-template-columns: 13rem 1fr;
     }
 
@@ -456,7 +600,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     article {
       min-height: 62vh;
       justify-content: center;
-      padding-bottom: 0;
+      padding-block: 2.5rem;
     }
 
     .proyectos .captura {

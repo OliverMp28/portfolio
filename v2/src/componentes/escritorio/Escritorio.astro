@@ -49,6 +49,10 @@ const teclas = Array.from({ length: filas }, (_, f) => {
 
 <div class="escritorio">
   <svg viewBox="0 0 800 640" aria-hidden="true">
+    <g class="luz">
+      <circle class="luz-lejos" cx="190" cy="380" r="400"></circle>
+    </g>
+
     <g class="ventana">
       {lamas.map((y) => (
         <rect x="60" y={y} width="700" height="10" rx="2" />
@@ -59,14 +63,13 @@ const teclas = Array.from({ length: filas }, (_, f) => {
     </g>
 
     <g class="luz">
-      <circle class="luz-3" cx="190" cy="380" r="430"></circle>
-      <circle class="luz-2" cx="190" cy="380" r="290"></circle>
-      <circle class="luz-1" cx="190" cy="380" r="180"></circle>
+      <circle class="luz-cerca" cx="190" cy="380" r="168"></circle>
     </g>
 
     <g class="mesa">
       <path class="canto" d="M74 560h26l-6 80H80zM700 560h26l-6 80h-14z"></path>
       <path class="tabla" d="M6 516h788v34H6z"></path>
+      <path class="luz-mesa" d="M62 516h252l34 34H28z"></path>
       <path class="canto" d="M6 550h788v14H6z"></path>
       <path
         class="veta"
@@ -85,6 +88,7 @@ const teclas = Array.from({ length: filas }, (_, f) => {
       <path class="teclas" d={teclas}></path>
       <path class="raton" d="M496 498h88l4 9h-96z"></path>
       <rect class="marco" x="318" y="142" width="444" height="300" rx="12"></rect>
+      <path class="luz-canto" d="M319.5 156v272M323 443l-32 66"></path>
     </g>
 
     <g class="lampara">
@@ -153,14 +157,22 @@ const teclas = Array.from({ length: filas }, (_, f) => {
     transition: transform 320ms steps(4, end);
   }
 
-  .luz-1 {
-    fill: var(--luz-1);
+  .luz-cerca {
+    fill: var(--luz-cerca);
   }
-  .luz-2 {
-    fill: var(--luz-2);
+  .luz-lejos {
+    fill: var(--luz-lejos);
   }
-  .luz-3 {
-    fill: var(--luz-3);
+
+  /* Donde la lámpara toca la mesa y el lado del portátil. */
+  .luz-mesa {
+    fill: var(--luz-mesa);
+  }
+  .luz-canto {
+    stroke: var(--luz-canto);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
   }
 
   /* Sin JavaScript manda la preferencia del sistema. */

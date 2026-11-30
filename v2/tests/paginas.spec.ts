@@ -1,7 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paginas = ['/', '/en/', '/proyectos/vout/', '/en/projects/vout/', '/404.html'];
+const paginas = [
+  '/',
+  '/en/',
+  '/proyectos/vout/',
+  '/en/projects/vout/',
+  '/proyectos/portal-inmobiliario/',
+  '/en/projects/portal-inmobiliario/',
+  '/404.html',
+];
 
 for (const pagina of paginas) {
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -34,7 +42,7 @@ test('no hay estilos en línea y la CSP está puesta', async ({ request }) => {
 });
 
 test('los enlaces internos existen', async ({ page, request }) => {
-  for (const pagina of ['/', '/en/', '/proyectos/vout/', '/en/projects/vout/']) {
+  for (const pagina of paginas) {
     await page.goto(pagina);
     const enlaces = await page
       .locator('a[href^="/"]')

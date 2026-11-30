@@ -30,6 +30,7 @@ Si hay otro `pnpm preview` abierto, los tests no arrancan: se para con `pnpm exe
 | Datos, experiencia, estudios, jornada | `src/data/perfil.ts`                 |
 | Textos de la interfaz                 | `src/i18n/es.ts` y `src/i18n/en.ts`  |
 | Un proyecto                           | `src/content/proyectos/{es,en}/*.md` |
+| Los primeros proyectos                | `src/data/inicios.ts`                |
 | Colores                               | `src/styles/global.css`              |
 | El dibujo del escritorio              | `src/componentes/escritorio/`        |
 | Qué se ve en la pantalla del portátil | `src/componentes/islas/Pantalla.tsx` |

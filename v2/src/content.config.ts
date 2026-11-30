@@ -8,7 +8,11 @@ const proyectos = defineCollection({
   schema: ({ image }) =>
     z.object({
       titulo: z.string(),
+      /** Una frase corta que se lee antes que nada. */
+      gancho: z.string().optional(),
       resumen: z.string(),
+      /** Lo más curioso del proyecto por dentro. */
+      detalle: z.object({ clave: z.string(), texto: z.string() }).optional(),
       orden: z.number().int(),
       /** "ficha": tiene página propia. "lista": solo sale en la portada. */
       tipo: z.enum(['ficha', 'lista']),
@@ -22,6 +26,16 @@ const proyectos = defineCollection({
       /** Sin captura, el portátil dibuja un buscador. */
       captura: image().optional(),
       capturaAlt: z.string().optional(),
+      /** Una frase de ejemplo, en español, con lo que entiende el buscador de cada trozo. */
+      frase: z
+        .array(
+          z.object({
+            texto: z.string(),
+            nota: z.string(),
+            semantica: z.boolean().default(false),
+          }),
+        )
+        .optional(),
     }),
 });
 

@@ -1,43 +1,52 @@
 @import 'tailwindcss';
 
 /*
-  Los colores salen de dos fotos de mi escritorio, la misma mesa de día y de
-  noche. light-dark() elige según color-scheme, que depende de data-tema.
+  La mesa y la lámpara salen de dos fotos de mi escritorio, de día y de noche.
+  El verde y el latón son los de una lámpara de estudio. light-dark() elige según color-scheme, que depende de data-tema.
 */
 :root {
   color-scheme: light dark;
 
-  --pared: light-dark(#e6e6e4, #2a110c);
-  --suelo: light-dark(#f3f3f1, #1f0b07);
-  --lama: light-dark(#d7d8d8, #31160f);
-  --riel: light-dark(#c3c5c6, #3a1b12);
-  --tinta: light-dark(#1c2230, #f7e6c9);
-  --tinta-suave: light-dark(#474e5f, #dcc09e);
-  --acento: light-dark(#10306b, #ffc40c);
-  --acento-canto: light-dark(#081c44, #b97807);
-  --sobre-acento: light-dark(#ffffff, #2a110c);
-  --borde: light-dark(#a3a6ac, #7a4528);
+  --pared: light-dark(#e6e6e4, #16241f);
+  --suelo: light-dark(#f3f3f1, #101b17);
+  --lama: light-dark(#d7d8d8, #20342c);
+  --riel: light-dark(#c3c5c6, #2b4339);
+  --tinta: light-dark(#1b2522, #f0ede3);
+  --tinta-texto: light-dark(#34403c, #d0d6cd);
+  --tinta-suave: light-dark(#4a5853, #9fb2a8);
+  --acento: light-dark(#1f4d40, #e0c08a);
+  --acento-canto: light-dark(#0f2e25, #9c7c45);
+  --sobre-acento: light-dark(#ffffff, #1a160b);
+  --subrayado: light-dark(#a3aaa6, #47685b);
 
-  --luz-1: light-dark(transparent, #6d3610);
-  --luz-2: light-dark(transparent, #512410);
-  --luz-3: light-dark(transparent, #3b190e);
+  /* De noche, lo único cálido es la lámpara y lo que ilumina. */
+  --luz-cerca: light-dark(transparent, #4a3d23);
+  --luz-lejos: light-dark(transparent, #1c2e27);
+  --luz-mesa: light-dark(transparent, #92622f);
+  --luz-canto: light-dark(transparent, #7b6638);
 
-  --mesa: light-dark(#a9632f, #7a3510);
-  --mesa-canto: light-dark(#7e451d, #4d1f0a);
-  --mesa-veta: light-dark(#97562a, #6b2d0d);
-  --soporte: light-dark(#8f4c22, #a5540f);
-  --soporte-oscuro: light-dark(#6f3917, #8a4310);
+  --mesa: light-dark(#a9632f, #6d4524);
+  --mesa-canto: light-dark(#7e451d, #412a16);
+  --mesa-veta: light-dark(#97562a, #5d3b1e);
+  --soporte: light-dark(#8f4c22, #9c6a39);
+  --soporte-oscuro: light-dark(#6f3917, #754e28);
 
-  --luna: light-dark(#c4c1b8, #ffc40c);
-  --luna-sombra: light-dark(#a5a298, #ffc40c);
-  --crater: light-dark(#aeaba1, #f0ae05);
+  --luna: light-dark(#c4c1b8, #f3dba3);
+  --luna-sombra: light-dark(#a5a298, #f3dba3);
+  --crater: light-dark(#aeaba1, #e4c688);
 
-  --portatil: light-dark(#2b303a, #14161c);
-  --portatil-base: light-dark(#4b515c, #232631);
-  --tecla: light-dark(#2b303a, #0e1a38);
-  --pantalla: #0f2b5c;
-  --pantalla-texto: #d6e2f5;
-  --barra: #0bb7d0;
+  --portatil: light-dark(#2a312f, #090f0d);
+  --portatil-base: light-dark(#4b5451, #2a3a35);
+  --tecla: light-dark(#2a312f, #15201c);
+
+  /* La pantalla está encendida de día y de noche. */
+  --pantalla: #152723;
+  --pantalla-texto: #dde7e1;
+  --pantalla-pestana: #203a33;
+  --pantalla-barra: #6f9e8c;
+  --pantalla-clave: #8fc7b0;
+  --pantalla-cadena: #e0c08a;
+  --pantalla-nota: #9aafa6;
 
   --fuente: var(--fuente-recursive);
   --ancho: 76rem;
@@ -145,18 +154,99 @@
     color: var(--sobre-acento);
   }
 
+  /* En pantallas anchas, los títulos van al margen y el texto a su derecha. */
+  .prosa {
+    color: var(--tinta-texto);
+  }
+
+  .prosa > * {
+    max-width: 40rem;
+  }
+
   .prosa h2 {
-    margin-top: 2.75rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.6rem;
+    margin-top: 3rem;
+    margin-bottom: 0.9rem;
+    color: var(--tinta);
+    font-size: 1.75rem;
+  }
+
+  .prosa > h2:first-child {
+    margin-top: 0;
+  }
+
+  .prosa h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.35rem;
+    color: var(--tinta);
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .prosa > h2 + h3 {
+    margin-top: 0;
   }
 
   .prosa p {
     margin-bottom: 1.1rem;
   }
 
+  /* El primer párrafo de cada parte entra con más cuerpo. */
+  .prosa h2 + p {
+    color: var(--tinta);
+    font-size: 1.18rem;
+    line-height: 1.5;
+  }
+
+  .prosa strong {
+    color: var(--tinta);
+    font-weight: 700;
+  }
+
+  .prosa blockquote {
+    margin-block: 1.5rem 2rem;
+    color: var(--acento);
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+    font-variation-settings: 'CASL' 1;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .prosa blockquote p {
+    margin: 0;
+  }
+
   .prosa code {
+    color: var(--tinta);
     font-size: 0.92em;
+  }
+
+  @media (min-width: 64rem) {
+    .prosa {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 40rem);
+      column-gap: 4rem;
+    }
+
+    .prosa > * {
+      grid-column: 2;
+    }
+
+    .prosa > h2 {
+      grid-column: 1;
+      margin-top: 2.5rem;
+      margin-bottom: 0;
+    }
+
+    .prosa > h2 + :is(p, h3, blockquote) {
+      margin-top: 2.6rem;
+    }
+
+    .prosa > h2:first-child,
+    .prosa > h2:first-child + :is(p, h3, blockquote) {
+      margin-top: 0;
+    }
   }
 }
 

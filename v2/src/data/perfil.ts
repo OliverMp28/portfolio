@@ -28,18 +28,6 @@ export interface Puesto {
 
 export const experiencia: Puesto[] = [
   {
-    empresa: { es: 'Portal inmobiliario', en: 'Real estate portal' },
-    puesto: {
-      es: 'Socio y desarrollador full stack',
-      en: 'Partner and full stack developer',
-    },
-    periodo: { es: 'Actualmente', en: 'Present' },
-    texto: {
-      es: 'Somos tres: un socio que conoce el sector inmobiliario peruano, un desarrollador centrado en backend y base de datos, y yo. Llevo el frontend, parte del backend, el buscador y el despliegue.',
-      en: 'There are three of us: a partner who knows the Peruvian real estate sector, a developer focused on backend and database, and me. I handle the frontend, part of the backend, the search engine and deployment.',
-    },
-  },
-  {
     empresa: { es: 'Creative Quality, Granada', en: 'Creative Quality, Granada' },
     puesto: { es: 'Programador web', en: 'Web developer' },
     periodo: {
@@ -59,8 +47,17 @@ export const experiencia: Puesto[] = [
       en: 'September and October 2024',
     },
     texto: {
-      es: 'Una tienda de perfumes y una web inmobiliaria, tratando directamente con los clientes.',
-      en: 'A perfume shop and a real estate website, dealing directly with the clients.',
+      es: 'Una tienda de perfumes con WooCommerce y la web de un agente inmobiliario. Traté directamente con los dos clientes.',
+      en: 'A perfume shop with WooCommerce and a website for a real estate agent. I dealt directly with both clients.',
+    },
+  },
+  {
+    empresa: { es: 'Portal inmobiliario', en: 'Real estate portal' },
+    puesto: { es: 'Desarrollador full stack', en: 'Full stack developer' },
+    periodo: { es: 'En mi tiempo libre', en: 'In my spare time' },
+    texto: {
+      es: 'Somos tres: un socio que conoce el sector inmobiliario peruano, un desarrollador centrado en backend y base de datos, y yo. Llevo el frontend, parte del backend, el buscador y el despliegue.',
+      en: 'There are three of us: a partner who knows the Peruvian real estate sector, a developer focused on backend and database, and me. I handle the frontend, part of the backend, the search engine and deployment.',
     },
   },
 ];
@@ -96,6 +93,11 @@ export const estudios: Estudio[] = [
     centro: { es: 'Atlántida, Granada', en: 'Atlántida, Granada' },
     periodo: { es: '2022 a 2024', en: '2022 to 2024' },
   },
+];
+
+export const idiomasHablados: Traducido[] = [
+  { es: 'Español, nativo', en: 'Spanish, native' },
+  { es: 'Inglés, nivel B1', en: 'English, B1 level' },
 ];
 
 export interface GrupoHerramientas {
