@@ -6,6 +6,8 @@ const paginas = [
   '/en/',
   '/proyectos/vout/',
   '/en/projects/vout/',
+  '/v1-y-v2/',
+  '/en/v1-and-v2/',
   '/cv/',
   '/en/cv/',
   '/proyectos/daino/',

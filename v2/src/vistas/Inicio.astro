@@ -318,6 +318,9 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     <h2 id="titulo-inicios">{t.inicios.titulo}</h2>
     <p>{t.inicios.texto}</p>
     <Balda idioma={idioma} actuales={{ daino: origenes.daino, vout: origenes.vout }} />
+    <p class="pasado">
+      <a href={ruta(idioma, { tipo: 'versiones' })}>{t.inicios.versiones}</a>
+    </p>
   </section>
 
   <section class="contenedor bloque" id="contacto" aria-labelledby="titulo-contacto">
@@ -592,6 +595,10 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
 
   .dos .dato {
     display: block;
+  }
+
+  .pasado {
+    margin-top: 2rem;
   }
 
   .intro {

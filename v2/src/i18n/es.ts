@@ -61,6 +61,7 @@ export const es = {
     titulo: 'Por dónde empecé',
     texto: 'Arrastra cada pantalla para ver en qué se convirtió.',
     hoy: 'Hoy es',
+    versiones: 'Este portfolio también tuvo un antes: la versión de 2025 contra esta',
     ahora: 'Hoy',
     comparar: 'Comparar',
     altCalculadora: 'La calculadora en marcha, con botones de números y operaciones.',
@@ -103,7 +104,69 @@ export const es = {
     copiado: 'Correo copiado',
   },
   pie: 'Hecho con Astro. El código del portátil es el que enciende la lámpara.',
-  anterior: 'Ver la versión de 2025',
+  anterior: 'En qué mejoró desde 2025',
+  juego: {
+    etiqueta: 'Juego del dinosaurio',
+    jugar: 'Jugar',
+    otra: 'Otra vez',
+    saltar: 'Saltar',
+    agacharse: 'Agacharse',
+    ayuda:
+      'Espacio o flecha arriba para saltar, flecha abajo para agacharse. En el móvil, con los botones.',
+    fin: 'Has chocado a los',
+    metros: 'm',
+    mejor: 'Tu marca:',
+  },
+  versiones: {
+    meta: 'Mi portfolio de 2025 contra este',
+    titulo: 'La de 2025 contra esta',
+    intro:
+      'Las dos versiones de mi portfolio cargando en el mismo móvil simulado, con una conexión lenta. Los fotogramas y los tiempos son reales.',
+    carrera: 'Las dos cargando',
+    antes: 'La de 2025',
+    ahora: 'Esta',
+    cargar: 'Cargar las dos a la vez',
+    parar: 'Parar',
+    aviso: 'Han terminado las dos.',
+    nota: 'La de 2025 enseñaba el texto antes de 3 segundos. Lo que tardaba era la foto: pesaba 1 MB y se veía en un círculo pequeño.',
+    alt: {
+      v1: 'Portada de la versión de 2025, con la foto en el centro.',
+      v2: 'Portada de esta versión, con el escritorio.',
+    },
+    medidas: 'En números',
+    ninguno: 'Ninguno',
+    filas: {
+      lcp: 'Hasta ver lo principal',
+      pagina: 'Peso de la página entera',
+      js: 'Archivos de JavaScript en el móvil',
+      axe: 'Reglas de accesibilidad que falla',
+    },
+    metodo:
+      'Medido sobre las dos webs publicadas, con Chromium, 1,6 Mb/s, 150 ms de espera y un procesador cuatro veces más lento. Tiempos: mediana de tres cargas. Accesibilidad: axe, de día y de noche, en la portada. Medido el',
+    cambios: 'Qué cambié',
+    lista: [
+      {
+        clave: 'Las imágenes.',
+        texto:
+          'Antes se servían enteras, aunque se vieran pequeñas. Ahora se recortan y se convierten al compilar, y las de abajo esperan su turno.',
+      },
+      {
+        clave: 'El HTML llega hecho.',
+        texto:
+          'Antes React dibujaba toda la página en el navegador. Ahora solo se carga donde hay algo que tocar, y sin JavaScript se lee todo.',
+      },
+      {
+        clave: 'La accesibilidad se comprueba sola.',
+        texto:
+          'En cada cambio, los tests pasan axe por todas las páginas, de día y de noche.',
+      },
+      {
+        clave: 'Menos listas y más pruebas.',
+        texto:
+          'Antes enumeraba tecnologías. Ahora cada una lleva a lo que hice con ella.',
+      },
+    ],
+  },
   noEncontrada: {
     titulo: 'Aquí no hay nada',
     texto: 'La página que buscas no existe o ha cambiado de sitio.',

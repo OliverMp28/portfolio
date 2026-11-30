@@ -1,23 +1,21 @@
 ---
 import { perfil } from '@/data/perfil';
 import { usarTextos } from '@/i18n';
-import type { Idioma } from '@/i18n/rutas';
+import { ruta, type Idioma } from '@/i18n/rutas';
 
 interface Props {
   idioma: Idioma;
 }
 
-const t = usarTextos(Astro.props.idioma);
+const { idioma } = Astro.props;
+const t = usarTextos(idioma);
 ---
 
 <footer>
   <div class="contenedor">
     <p>
       {perfil.nombre}. {t.pie}{' '}
-      <a href="/v1/" hreflang="es">
-        {t.anterior}
-      </a>
-      .
+      <a href={ruta(idioma, { tipo: 'versiones' })}>{t.anterior}</a>.
     </p>
   </div>
 </footer>

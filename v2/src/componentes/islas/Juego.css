@@ -1,0 +1,70 @@
+.juego-404 {
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+}
+
+.juego-404 svg {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  background: var(--pared);
+  user-select: none;
+}
+
+.juego-404[data-fase='jugando'] svg,
+.juego-404 .mandos {
+  touch-action: manipulation;
+}
+
+.juego-404 .suelo {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 2;
+}
+
+.juego-404 .dino {
+  fill: var(--tinta);
+}
+
+.juego-404 .planta {
+  fill: var(--compas-salto);
+}
+
+.juego-404 .vuela {
+  fill: var(--compas-agachado);
+}
+
+.juego-404 text {
+  fill: var(--tinta-suave);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.juego-404 .marca {
+  fill: var(--tinta);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.juego-404 .mandos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.juego-404 .mandos button {
+  user-select: none;
+}
+
+.juego-404 .ayuda {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+  .juego-404[data-fase='jugando'] .mandos button {
+    flex: 1;
+    padding-block: 1.1rem 1rem;
+  }
+}

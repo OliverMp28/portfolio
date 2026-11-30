@@ -13,6 +13,9 @@ updates:
       # @astrojs/check todavía no admite TypeScript 7.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Los tipos van con la versión de Node del proyecto.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

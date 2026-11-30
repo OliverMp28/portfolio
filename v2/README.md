@@ -66,6 +66,21 @@ Root Directory `v2` y framework Astro. Cada push a `v2` crea una vista previa y 
 - **pnpm:** `vercel.json` instala y compila con `corepack pnpm`. La variable `ENABLE_EXPERIMENTAL_COREPACK` no sirve aquí, porque busca `packageManager` en la raíz del repositorio.
 - **`/V1`:** es una reescritura y no una redirección. Vercel no distingue mayúsculas en las redirecciones y también saltaría en `/v1/`.
 
+## Las piezas interactivas
+
+| Pieza                      | Cómo está hecha                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| Teclado, frases del portal | Radios nativos y `:has()`. Sin JavaScript                                         |
+| Balda de los inicios       | `input type="range"` y unas líneas de TypeScript                                  |
+| La cara de Vout            | Isla de React, se carga al verse                                                  |
+| El pulso de Daino          | Web Audio y TypeScript                                                            |
+| La 404                     | Isla de React; el motor, sin DOM, en `src/juego/motor.ts`                         |
+| v1 contra v2               | Fotogramas reales en `src/assets/versiones/` y medidas en `src/data/medidas.json` |
+
+El teclado solo enseña proyectos propios, nunca el trabajo en empresas. Los enlaces de `pruebas.json` van a un commit concreto, así que no se rompen si el archivo cambia.
+
+Los iconos son de [simple-icons](https://simpleicons.org) (CC0; el de PHP es CC BY-SA 4.0, el de JavaScript MIT y el de OpenJDK BSD). Los de PixiJS, Web Audio y Playwright están dibujados aquí.
+
 ## La letra
 
 `src/assets/fuentes/recursive.woff2` es [Recursive](https://www.recursive.design/) (licencia OFL, junto al archivo), recortada de 305 KB a 61 KB: solo letras latinas y los ejes de peso y "casual". Se generó con fonttools:

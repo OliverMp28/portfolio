@@ -63,6 +63,7 @@ export const en: Textos = {
     titulo: 'Where I started',
     texto: 'Drag each screen to see what it became.',
     hoy: 'Today it is',
+    versiones: 'This portfolio has a past too: the 2025 version against this one',
     ahora: 'Today',
     comparar: 'Compare',
     altCalculadora: 'The calculator running, with number and operator buttons.',
@@ -108,7 +109,66 @@ export const en: Textos = {
     copiado: 'Email copied',
   },
   pie: 'Built with Astro. The code on the laptop is the code that turns on the lamp.',
-  anterior: 'See the 2025 version (in Spanish)',
+  anterior: 'How it improved since 2025',
+  juego: {
+    etiqueta: 'Dinosaur game',
+    jugar: 'Play',
+    otra: 'Play again',
+    saltar: 'Jump',
+    agacharse: 'Duck',
+    ayuda: 'Space or up arrow to jump, down arrow to duck. On a phone, use the buttons.',
+    fin: 'You crashed at',
+    metros: 'm',
+    mejor: 'Your best:',
+  },
+  versiones: {
+    meta: 'My 2025 portfolio against this one',
+    titulo: 'The 2025 one against this one',
+    intro:
+      'Both versions of my portfolio loading on the same simulated phone, over a slow connection. The frames and the times are real.',
+    carrera: 'Both loading',
+    antes: 'The 2025 one',
+    ahora: 'This one',
+    cargar: 'Load both at once',
+    parar: 'Stop',
+    aviso: 'Both have finished.',
+    nota: 'The 2025 one showed its text in under 3 seconds. What took so long was the photo: it weighed 1 MB and was shown in a small circle.',
+    alt: {
+      v1: 'Home page of the 2025 version, with the photo in the middle.',
+      v2: 'Home page of this version, with the desk.',
+    },
+    medidas: 'In numbers',
+    ninguno: 'None',
+    filas: {
+      lcp: 'Until the main content shows',
+      pagina: 'Weight of the whole page',
+      js: 'JavaScript files on mobile',
+      axe: 'Accessibility rules it fails',
+    },
+    metodo:
+      'Measured on both published sites with Chromium, 1.6 Mb/s, 150 ms of latency and a processor four times slower. Times: median of three loads. Accessibility: axe, day and night, on the home page. Measured on',
+    cambios: 'What I changed',
+    lista: [
+      {
+        clave: 'The images.',
+        texto:
+          'They used to be served whole, even when shown small. Now they are resized and converted at build time, and the ones further down wait their turn.',
+      },
+      {
+        clave: 'The HTML arrives ready.',
+        texto:
+          'React used to draw the whole page in the browser. Now it only loads where there is something to touch, and everything can be read without JavaScript.',
+      },
+      {
+        clave: 'Accessibility checks itself.',
+        texto: 'On every change, the tests run axe on every page, day and night.',
+      },
+      {
+        clave: 'Fewer lists, more proof.',
+        texto: 'I used to list technologies. Now each one leads to what I did with it.',
+      },
+    ],
+  },
   noEncontrada: {
     titulo: 'Nothing here',
     texto: 'The page you are looking for does not exist or has moved.',

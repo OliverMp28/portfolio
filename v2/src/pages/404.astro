@@ -1,7 +1,10 @@
 ---
+import Juego from '@/componentes/islas/Juego';
+import compas from '@/data/compas.json';
 import { usarTextos } from '@/i18n';
 import Base from '@/layouts/Base.astro';
 
+const textos = { es: usarTextos('es').juego, en: usarTextos('en').juego };
 const es = usarTextos('es').noEncontrada;
 const en = usarTextos('en').noEncontrada;
 ---
@@ -21,6 +24,7 @@ const en = usarTextos('en').noEncontrada;
     <p lang="en">
       {en.texto} <a href="/en/">{en.volver}</a>.
     </p>
+    <Juego client:visible textos={textos} dibujos={compas.dibujos} />
   </div>
 </Base>
 
@@ -28,7 +32,7 @@ const en = usarTextos('en').noEncontrada;
   .hueco {
     display: grid;
     gap: 1rem;
-    padding-block: 5rem;
+    padding-block: clamp(1.5rem, 6vh, 4rem) 3rem;
   }
 
   h1 {

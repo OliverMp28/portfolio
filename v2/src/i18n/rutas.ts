@@ -2,12 +2,17 @@ export const idiomas = ['es', 'en'] as const;
 export type Idioma = (typeof idiomas)[number];
 
 export type Pagina =
-  { tipo: 'inicio' } | { tipo: 'cv' } | { tipo: 'proyecto'; slug: string };
+  | { tipo: 'inicio' }
+  | { tipo: 'cv' }
+  | { tipo: 'versiones' }
+  | { tipo: 'proyecto'; slug: string };
 
 const segmentoProyectos: Record<Idioma, string> = {
   es: 'proyectos',
   en: 'projects',
 };
+
+const segmentoVersiones: Record<Idioma, string> = { es: 'v1-y-v2', en: 'v1-and-v2' };
 
 /** URL de una página en un idioma. El español vive en la raíz. */
 export function ruta(idioma: Idioma, pagina: Pagina): string {
@@ -17,6 +22,8 @@ export function ruta(idioma: Idioma, pagina: Pagina): string {
       return base;
     case 'cv':
       return `${base}cv/`;
+    case 'versiones':
+      return `${base}${segmentoVersiones[idioma]}/`;
     case 'proyecto':
       return `${base}${segmentoProyectos[idioma]}/${pagina.slug}/`;
   }
