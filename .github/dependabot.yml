@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: /v2
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 3
     groups:
@@ -20,4 +20,4 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
