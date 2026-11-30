@@ -14,6 +14,7 @@
     "check": "astro check",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
+    "generar": "node scripts/generar.mjs",
     "test": "playwright test"
   },
   "dependencies": {

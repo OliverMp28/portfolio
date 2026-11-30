@@ -13,7 +13,11 @@ const t = usarTextos(Astro.props.idioma);
 <footer>
   <div class="contenedor">
     <p>
-      {perfil.nombre}. {t.pie}
+      {perfil.nombre}. {t.pie}{' '}
+      <a href="/v1/" hreflang="es">
+        {t.anterior}
+      </a>
+      .
     </p>
   </div>
 </footer>

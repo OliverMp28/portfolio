@@ -6,6 +6,10 @@ const paginas = [
   '/en/',
   '/proyectos/vout/',
   '/en/projects/vout/',
+  '/cv/',
+  '/en/cv/',
+  '/proyectos/daino/',
+  '/en/projects/daino/',
   '/proyectos/portal-inmobiliario/',
   '/en/projects/portal-inmobiliario/',
   '/404.html',
@@ -59,5 +63,33 @@ test('a 320 px no se desborda', async ({ page }) => {
     await page.goto(pagina);
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(ancho, pagina).toBeLessThanOrEqual(320);
+  }
+});
+
+test('la versión de 2025 carga entera y no se indexa', async ({ page, request }) => {
+  const fallos: string[] = [];
+  page.on('response', (r) => {
+    if (r.status() >= 400) fallos.push(r.url());
+  });
+  await page.goto('/v1/');
+  await page.waitForLoadState('networkidle');
+  // Sus imágenes no son diferidas, pero el tema cambia una de ellas.
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await page.waitForLoadState('networkidle');
+  expect(fallos).toEqual([]);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('.archivo a')).toHaveAttribute('href', '/');
+
+  const cv = page.getByRole('link', { name: 'Descargar CV' }).first();
+  const pdf = await request.get((await cv.getAttribute('href')) ?? '');
+  expect(pdf.headers()['content-type']).toBe('application/pdf');
+});
+
+test('el CV y las imágenes para redes están generados', async ({ request }) => {
+  for (const idioma of ['es', 'en']) {
+    const pdf = await request.get(`/cv/oliver-llauca-cv-${idioma}.pdf`);
+    expect(pdf.headers()['content-type']).toBe('application/pdf');
+    const imagen = await request.get(`/redes/portada-${idioma}.png`);
+    expect(imagen.headers()['content-type']).toBe('image/png');
   }
 });

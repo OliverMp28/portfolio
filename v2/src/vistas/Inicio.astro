@@ -80,6 +80,9 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             <a class="tecla tecla-principal" href="#proyectos">
               {t.hero.verProyectos}
             </a>
+            <a class="tecla" href={ruta(idioma, { tipo: 'cv' })}>
+              {t.hero.cv}
+            </a>
             <a class="tecla" href={`mailto:${perfil.correo}`}>
               {t.hero.escribir}
             </a>
@@ -293,6 +296,9 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
       >
         {t.contacto.copiar}
       </button>
+      <a class="tecla" href={ruta(idioma, { tipo: 'cv' })}>
+        {t.hero.cv}
+      </a>
       <a class="tecla" href={perfil.linkedin}>
         LinkedIn
       </a>

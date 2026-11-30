@@ -19,21 +19,23 @@ pnpm dev
 | `pnpm preview` | Sirve el build. La CSP solo actúa aquí, no en `dev`                             |
 | `pnpm check`   | Tipos                                                                           |
 | `pnpm lint`    | ESLint y Prettier                                                               |
+| `pnpm generar` | Los PDF del CV y las imágenes para redes, que se guardan en `public/`           |
 | `pnpm test`    | Playwright y axe sobre el build. Antes: `pnpm exec playwright install chromium` |
 
 Si hay otro `pnpm preview` abierto, los tests no arrancan: se para con `pnpm exec astro preview stop`.
 
 ## Dónde está cada cosa
 
-| Quiero cambiar                        | Está en                              |
-| ------------------------------------- | ------------------------------------ |
-| Datos, experiencia, estudios, jornada | `src/data/perfil.ts`                 |
-| Textos de la interfaz                 | `src/i18n/es.ts` y `src/i18n/en.ts`  |
-| Un proyecto                           | `src/content/proyectos/{es,en}/*.md` |
-| Los primeros proyectos                | `src/data/inicios.ts`                |
-| Colores                               | `src/styles/global.css`              |
-| El dibujo del escritorio              | `src/componentes/escritorio/`        |
-| Qué se ve en la pantalla del portátil | `src/componentes/islas/Pantalla.tsx` |
+| Quiero cambiar                        | Está en                                     |
+| ------------------------------------- | ------------------------------------------- |
+| Datos, experiencia, estudios, jornada | `src/data/perfil.ts`                        |
+| Textos de la interfaz                 | `src/i18n/es.ts` y `src/i18n/en.ts`         |
+| Un proyecto                           | `src/content/proyectos/{es,en}/*.md`        |
+| El CV                                 | `src/data/perfil.ts` y luego `pnpm generar` |
+| Los primeros proyectos                | `src/data/inicios.ts`                       |
+| Colores                               | `src/styles/global.css`                     |
+| El dibujo del escritorio              | `src/componentes/escritorio/`               |
+| Qué se ve en la pantalla del portátil | `src/componentes/islas/Pantalla.tsx`        |
 
 Un proyecto existe en los dos idiomas con el mismo nombre de archivo. Con `publicada: false` sale en la portada pero no tiene página propia.
 
@@ -44,6 +46,24 @@ Un proyecto existe en los dos idiomas con el mismo nombre de archivo. Con `publi
 - **CSP con hashes.** Por eso no hay atributos `style`, ni `<ClientRouter />`, ni Shiki. Las transiciones entre páginas son las nativas del navegador.
 - **`src/scripts/tema-inicial.js` va en línea** para que no parpadee el tema. `astro.config.mjs` calcula su hash.
 - **pnpm espera 3 días** antes de aceptar una versión nueva y no ejecuta scripts de instalación (`pnpm-workspace.yaml`).
+
+## La versión de 2025
+
+`public/v1/` es el build congelado de `../v1`, con la ruta `/v1/`. No se edita a mano. Respecto al original cambia solo esto:
+
+- aviso de versión archivada y `noindex`;
+- el botón del CV descarga el actual;
+- la fecha de salida de Creative Quality, que estaba mal;
+- sin los enlaces de descarga de programas, y el de Daino va al código actual;
+- dos imágenes que no existían y solo las que se usan.
+
+## Publicar en Vercel
+
+1. En **Settings, Build and Deployment**: Root Directory `v2`, framework Astro.
+2. En **Environment Variables**: `ENABLE_EXPERIMENTAL_COREPACK` con valor `1`, en todos los entornos. Así usa la versión exacta de pnpm.
+3. Con eso, cada push a `v2` crea una vista previa. Se fusiona en `main` cuando esté bien.
+
+Conviene probar allí `/V1`, `/v1/` y los PDF, y mirar las cabeceras con `curl -I`: en local no se aplican.
 
 ## La letra
 

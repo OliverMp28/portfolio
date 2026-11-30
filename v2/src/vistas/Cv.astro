@@ -1,0 +1,321 @@
+---
+import {
+  estudios,
+  experiencia,
+  herramientas,
+  idiomasHablados,
+  perfil,
+} from '@/data/perfil';
+import { proyectosDe } from '@/data/proyectos';
+import { usarTextos } from '@/i18n';
+import { pdfDelCv, type Idioma } from '@/i18n/rutas';
+import Base from '@/layouts/Base.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = usarTextos(idioma);
+// El portal ya sale en la experiencia y no tiene web pública.
+const proyectos = (await proyectosDe(idioma)).filter(({ data }) => data.web);
+
+/** En papel no hay enlaces: la dirección se lee. */
+const legible = (url: string) =>
+  url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const contacto = [
+  { href: `mailto:${perfil.correo}`, texto: perfil.correo },
+  { href: perfil.web, texto: legible(perfil.web) },
+  { href: perfil.github, texto: legible(perfil.github) },
+  { href: perfil.linkedin, texto: legible(perfil.linkedin) },
+];
+---
+
+<Base
+  idioma={idioma}
+  pagina={{ tipo: 'cv' }}
+  titulo={t.cv.titulo}
+  descripcion={t.cv.descripcion}
+>
+  <div class="contenedor">
+    <p class="descarga">
+      <a class="tecla tecla-principal" href={pdfDelCv(idioma)} download>
+        {t.cv.descargar}
+      </a>
+    </p>
+
+    <article class="hoja">
+      <h1>{perfil.nombre}</h1>
+      <p class="puesto">
+        {perfil.puesto[idioma]}, {perfil.lugar[idioma]}
+      </p>
+      <ul class="contacto">
+        {contacto.map(({ href, texto }) => (
+          <li>
+            <a href={href}>{texto}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="resumen">
+        {perfil.resumen[idioma]} {perfil.disponibilidad[idioma]}
+      </p>
+
+      <section>
+        <h2>{t.experiencia.titulo}</h2>
+        {experiencia.map((puesto) => (
+          <div class="entrada">
+            <h3>{puesto.puesto[idioma]}</h3>
+            <p class="donde">{puesto.empresa[idioma]}</p>
+            <p class="cuando">{puesto.periodo[idioma]}</p>
+            <p class="que">{puesto.texto[idioma]}</p>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>{t.proyectos.titulo}</h2>
+        {proyectos.map(({ data }) => (
+          <div class="entrada">
+            <h3>{data.titulo}</h3>
+            <p class="donde">
+              <a href={data.web}>{legible(data.web ?? '')}</a>
+            </p>
+            <p class="que">
+              {data.resumen} {data.tecnologias.join(', ')}.
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>{t.sobreMi.estudios}</h2>
+        {estudios.map((estudio) => (
+          <div class="entrada">
+            <h3>{estudio.titulo[idioma]}</h3>
+            <p class="donde">{estudio.centro[idioma]}</p>
+            <p class="cuando">{estudio.periodo[idioma]}</p>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>{t.sobreMi.herramientas}</h2>
+        <dl>
+          {herramientas.map(({ grupo, lista }) => (
+            <div>
+              <dt>{grupo[idioma]}</dt>
+              <dd>{lista.join(', ')}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>{t.sobreMi.idiomas}</dt>
+            <dd>{idiomasHablados.map((hablado) => hablado[idioma]).join('. ')}</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .descarga {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .hoja {
+    max-width: 50rem;
+    padding-bottom: 3rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+  }
+
+  .puesto {
+    margin-top: 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.5rem;
+    margin-top: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .resumen {
+    margin-top: 1.25rem;
+    color: var(--tinta-texto);
+  }
+
+  section {
+    margin-top: 2.25rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .entrada {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .donde,
+  .cuando,
+  dt {
+    color: var(--tinta-suave);
+  }
+
+  .que {
+    margin-top: 0.25rem;
+    color: var(--tinta-texto);
+  }
+
+  dl {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .entrada {
+      grid-template-columns: 1fr auto;
+      column-gap: 2rem;
+    }
+
+    .donde,
+    .que {
+      grid-column: 1 / -1;
+    }
+
+    /* La fecha, a la derecha del puesto. */
+    .cuando {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+  }
+
+  @media print {
+    .descarga {
+      display: none;
+    }
+
+    .contenedor,
+    .hoja {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 22pt;
+    }
+
+    .puesto {
+      margin-top: 2pt;
+      font-size: 11.5pt;
+    }
+
+    .contacto {
+      gap: 0 11pt;
+      margin-top: 4pt;
+      font-size: 9.1pt;
+    }
+
+    .resumen {
+      margin-top: 8pt;
+    }
+
+    p {
+      text-wrap: wrap;
+    }
+
+    section {
+      margin-top: 10pt;
+    }
+
+    h2 {
+      margin-bottom: 5pt;
+      padding-bottom: 2pt;
+      border-bottom: 1pt solid var(--acento);
+      color: var(--acento);
+      font-size: 12.5pt;
+    }
+
+    h3 {
+      font-size: 10pt;
+    }
+
+    .entrada {
+      grid-template-columns: 1fr auto;
+      column-gap: 14pt;
+      margin-bottom: 6pt;
+      break-inside: avoid;
+    }
+
+    .donde,
+    .que {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .cuando {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    dl {
+      gap: 1pt;
+    }
+
+    dl div {
+      grid-template-columns: 62pt 1fr;
+      gap: 8pt;
+    }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm 15mm;
+    }
+
+    /* En papel siempre es de día. */
+    html[data-tema] {
+      color-scheme: light;
+      background: none;
+      font-size: 9.5pt;
+      line-height: 1.38;
+    }
+
+    body > header,
+    body > footer,
+    .saltar {
+      display: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+</style>

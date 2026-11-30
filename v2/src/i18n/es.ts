@@ -19,6 +19,7 @@ export const es = {
     texto:
       'Soy desarrollador full stack y vivo en Almería. Mis dos proyectos más grandes son Vout, un portal de juegos que se maneja con la cara, y Daino, un juego en el que cada nivel es una canción. Los dos se pueden probar ahora mismo.',
     verProyectos: 'Ver proyectos',
+    cv: 'Ver CV',
     escribir: 'Escribirme',
     pista: 'La lámpara funciona. Púlsala.',
   },
@@ -55,12 +56,24 @@ export const es = {
     hoy: 'Hoy es',
     codigo: 'Ver el código',
   },
+  cv: {
+    titulo: 'CV de Oliver Llauca, desarrollador full stack',
+    descripcion:
+      'Experiencia, proyectos, estudios y herramientas de Oliver Llauca, desarrollador full stack en Almería. También en PDF.',
+    descargar: 'Descargar en PDF',
+  },
+  compas: {
+    etiqueta: 'Doce segundos de un nivel de Daino',
+    alt: 'Un dinosaurio en píxeles ante once obstáculos, cada uno colocado encima de un tiempo de la canción.',
+    pie: 'Doce segundos de un nivel real. Debajo están los tiempos de la canción, y los largos abren compás. Los cactus se saltan y ante los pterodáctilos hay que agacharse.',
+  },
   contacto: {
     titulo: 'Hablamos',
     copiar: 'Copiar correo',
     copiado: 'Correo copiado',
   },
   pie: 'Hecho con Astro. El código del portátil es el que enciende la lámpara.',
+  anterior: 'Ver la versión de 2025',
   noEncontrada: {
     titulo: 'Aquí no hay nada',
     texto: 'La página que buscas no existe o ha cambiado de sitio.',

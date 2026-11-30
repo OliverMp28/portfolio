@@ -17,6 +17,8 @@
   --acento: light-dark(#1f4d40, #e0c08a);
   --acento-canto: light-dark(#0f2e25, #9c7c45);
   --sobre-acento: light-dark(#ffffff, #1a160b);
+  --compas-salto: light-dark(#2b7a52, #7fc29d);
+  --compas-agachado: light-dark(#a83a4c, #e39a96);
   --subrayado: light-dark(#a3aaa6, #47685b);
 
   /* De noche, lo único cálido es la lámpara y lo que ilumina. */

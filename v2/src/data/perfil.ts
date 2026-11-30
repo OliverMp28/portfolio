@@ -7,11 +7,18 @@ export const perfil = {
   nombre: 'Oliver Llauca Galvez',
   nombreCorto: 'Oliver Llauca',
   correo: 'olivermppr@gmail.com',
+  web: 'https://oliver-llauca.vercel.app',
   github: 'https://github.com/OliverMp28',
   linkedin: 'https://www.linkedin.com/in/oliver-l-233417295/',
   puesto: {
     es: 'Desarrollador full stack',
     en: 'Full stack developer',
+  } satisfies Traducido,
+  lugar: { es: 'Almería', en: 'Almería, Spain' } satisfies Traducido,
+  /** Solo sale en el CV. */
+  resumen: {
+    es: 'Desarrollador web con año y medio de experiencia en empresa. En el backend trabajo sobre todo con PHP y Laravel, y en el frontend con React y TypeScript. He llevado dos proyectos propios desde la primera idea hasta producción.',
+    en: 'Web developer with a year and a half of company experience. I mostly work with PHP and Laravel on the backend, and with React and TypeScript on the frontend. I have taken two projects of my own from the first idea to production.',
   } satisfies Traducido,
   disponibilidad: {
     es: 'Busco trabajo a jornada parcial, en Almería, híbrido o remoto. También me mudaría a otra ciudad.',

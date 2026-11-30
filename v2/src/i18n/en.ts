@@ -21,6 +21,7 @@ export const en: Textos = {
     texto:
       'I’m a full stack developer living in Almería, Spain. My two biggest projects are Vout, a game portal you control with your face, and Daino, a game where every level is a song. You can try both right now.',
     verProyectos: 'See projects',
+    cv: 'See CV',
     escribir: 'Email me',
     pista: 'The lamp works. Press it.',
   },
@@ -57,12 +58,24 @@ export const en: Textos = {
     hoy: 'Today it is',
     codigo: 'See the code',
   },
+  cv: {
+    titulo: 'CV of Oliver Llauca, full stack developer',
+    descripcion:
+      'Experience, projects, education and tools of Oliver Llauca, full stack developer in Almería, Spain. Also available as a PDF.',
+    descargar: 'Download as PDF',
+  },
+  compas: {
+    etiqueta: 'Twelve seconds of a Daino level',
+    alt: 'A pixel dinosaur facing eleven obstacles, each one placed on a beat of the song.',
+    pie: 'Twelve seconds of a real level. Below are the beats of the song, and the long ones open a bar. You jump over the cacti and duck under the pterodactyls.',
+  },
   contacto: {
     titulo: 'Let’s talk',
     copiar: 'Copy email',
     copiado: 'Email copied',
   },
   pie: 'Built with Astro. The code on the laptop is the code that turns on the lamp.',
+  anterior: 'See the 2025 version (in Spanish)',
   noEncontrada: {
     titulo: 'Nothing here',
     texto: 'The page you are looking for does not exist or has moved.',

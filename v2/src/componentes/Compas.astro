@@ -1,0 +1,103 @@
+---
+/*
+  Doce segundos de un nivel real de Daino. Los obstáculos, los tiempos y los
+  dibujos son los del juego; aquí solo se colocan en su segundo.
+*/
+import compas from '@/data/compas.json';
+import { usarTextos } from '@/i18n';
+import type { Idioma } from '@/i18n/rutas';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = usarTextos(Astro.props.idioma);
+
+const porSegundo = 100;
+const celda = 2;
+const margen = 120;
+const suelo = 104;
+const ancho = margen + compas.duracion * porSegundo + 20;
+
+const x = (segundo: number) => margen + segundo * porSegundo;
+const enCompas = new Set(compas.compases);
+
+const tipos = { cactus: 'salto', hilera: 'salto', ptero: 'agachado' } as const;
+
+const obstaculos = compas.obstaculos.map(({ t: segundo, tipo }) => {
+  const nombre = tipo as keyof typeof tipos;
+  const dibujo = compas.dibujos[nombre];
+  // El pterodáctilo vuela a la altura de la cabeza del dinosaurio.
+  const altura = nombre === 'ptero' ? 29 : 0;
+  return {
+    d: dibujo.d,
+    clase: tipos[nombre],
+    donde: `translate(${x(segundo) - (dibujo.ancho * celda) / 2} ${suelo - dibujo.alto * celda - altura}) scale(${celda})`,
+  };
+});
+
+const dino = compas.dibujos.dino;
+const tiempos = compas.tiempos
+  .map((segundo) => `M${x(segundo)} ${suelo + 10}v${enCompas.has(segundo) ? 26 : 12}`)
+  .join('');
+---
+
+<figure>
+  <div class="tira" role="region" aria-label={t.compas.etiqueta} tabindex="0">
+    <svg viewBox={`0 0 ${ancho} 144`} role="img" aria-label={t.compas.alt}>
+      <path
+        class="dino"
+        d={dino.d}
+        transform={`translate(8 ${suelo - dino.alto * celda}) scale(${celda})`}
+      ></path>
+      {obstaculos.map(({ d, clase, donde }) => (
+        <path class={clase} d={d} transform={donde} />
+      ))}
+      <path class="suelo" d={`M0 ${suelo + 1}H${ancho}`}></path>
+      <path class="tiempos" d={tiempos}></path>
+    </svg>
+  </div>
+  <figcaption>{t.compas.pie}</figcaption>
+</figure>
+
+<style>
+  .tira {
+    overflow-x: auto;
+  }
+
+  svg {
+    width: 100%;
+    min-width: 50rem;
+  }
+
+  .dino {
+    fill: var(--tinta);
+  }
+
+  .salto {
+    fill: var(--compas-salto);
+  }
+
+  .agachado {
+    fill: var(--compas-agachado);
+  }
+
+  .suelo,
+  .tiempos {
+    fill: none;
+    stroke: var(--tinta-suave);
+    stroke-width: 2;
+  }
+
+  .tiempos {
+    stroke: var(--acento);
+    stroke-width: 3;
+  }
+
+  figcaption {
+    max-width: 44rem;
+    margin-top: 0.75rem;
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+  }
+</style>
