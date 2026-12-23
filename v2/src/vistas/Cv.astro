@@ -1,4 +1,5 @@
 ---
+import { statSync } from 'node:fs';
 import {
   estudios,
   experiencia,
@@ -24,6 +25,9 @@ const proyectos = (await proyectosDe(idioma)).filter(({ data }) => data.web);
 const legible = (url: string) =>
   url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 
+/** Lo que pesa el PDF, para saberlo antes de bajarlo. */
+const kb = Math.round(statSync(`public${pdfDelCv(idioma)}`).size / 1024);
+
 const contacto = [
   { href: `mailto:${perfil.correo}`, texto: perfil.correo },
   { href: perfil.web, texto: legible(perfil.web) },
@@ -43,6 +47,9 @@ const contacto = [
       <a class="tecla tecla-principal" href={pdfDelCv(idioma)} download>
         {t.cv.descargar}
       </a>
+      <span>
+        {t.cv.paginas}, {kb} KB
+      </span>
     </p>
 
     <article class="hoja">
@@ -120,7 +127,12 @@ const contacto = [
 
 <style>
   .descarga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
     padding-block: 1.5rem 2.5rem;
+    color: var(--tinta-suave);
   }
 
   .hoja {

@@ -8,9 +8,9 @@ import Trazos from '@/componentes/Trazos.astro';
 import { teclaDe } from '@/data/tecnologias';
 import HechoCon from '@/componentes/HechoCon.astro';
 import Compas from '@/componentes/Compas.astro';
-import type { Proyecto } from '@/data/proyectos';
+import { proyectosDe, tieneFicha, type Proyecto } from '@/data/proyectos';
 import { usarTextos } from '@/i18n';
-import { ruta, type Idioma } from '@/i18n/rutas';
+import { otroIdioma, ruta, type Idioma } from '@/i18n/rutas';
 import Base from '@/layouts/Base.astro';
 import { perfil } from '@/data/perfil';
 
@@ -25,7 +25,20 @@ const { data, slug } = proyecto;
 const { dino, salto, agachado, cactus, ptero } = compas.dibujos;
 const dibujos = { dino, salto, agachado, cactus, ptero };
 const iconos = data.tecnologias.flatMap((nombre) => teclaDe(nombre)?.id ?? []);
-const { Content } = await render(proyecto);
+const { Content, headings } = await render(proyecto);
+
+// Al cambiar de idioma se sigue en la misma parte, aunque su título sea otro.
+const traducido = (await proyectosDe(otroIdioma(idioma))).find((p) => p.slug === slug);
+const titulos = traducido ? (await render(traducido)).headings : [];
+if (titulos.length !== headings.length)
+  throw new Error(`${slug}: los dos idiomas no tienen los mismos títulos`);
+const anclas = Object.fromEntries(
+  headings.map((titulo, i) => [titulo.slug, titulos[i]?.slug ?? '']),
+);
+
+const fichas = (await proyectosDe(idioma)).filter(tieneFicha);
+const siguiente = fichas[(fichas.findIndex((p) => p.slug === slug) + 1) % fichas.length];
+const inicio = ruta(idioma, { tipo: 'inicio' });
 ---
 
 <Base
@@ -33,6 +46,7 @@ const { Content } = await render(proyecto);
   pagina={{ tipo: 'proyecto', slug }}
   titulo={`${data.titulo}, ${perfil.nombreCorto}`}
   descripcion={data.resumen}
+  anclas={anclas}
 >
   <Trazos ids={iconos} />
   <article>
@@ -45,7 +59,7 @@ const { Content } = await render(proyecto);
           <p class="acciones">
             {data.web && (
               <a class="tecla tecla-principal" href={data.web}>
-                {t.proyectos.probar}
+                {t.proyectos.probar} {new URL(data.web).hostname}
               </a>
             )}
             {data.codigo && (
@@ -82,10 +96,7 @@ const { Content } = await render(proyecto);
         <div>
           <dt>{t.proyectos.tecnologias}</dt>
           <dd>
-            <HechoCon
-              lista={data.tecnologias}
-              portada={ruta(idioma, { tipo: 'inicio' })}
-            />
+            <HechoCon lista={data.tecnologias} portada={inicio} />
           </dd>
         </div>
         <div>
@@ -108,9 +119,27 @@ const { Content } = await render(proyecto);
       </div>
     </div>
 
-    <p class="contenedor volver">
-      <a href={`${ruta(idioma, { tipo: 'inicio' })}#proyectos`}>{t.proyectos.volver}</a>
-    </p>
+    <nav class="contenedor seguir" aria-label={t.proyectos.titulo}>
+      {siguiente && siguiente.slug !== slug && (
+        <a
+          class="siguiente"
+          href={ruta(idioma, { tipo: 'proyecto', slug: siguiente.slug })}
+        >
+          <span class="cual">
+            {t.proyectos.seguir} {siguiente.data.titulo}
+          </span>
+          <span class="de-que">{siguiente.data.gancho}</span>
+        </a>
+      )}
+      <p class="acciones">
+        <a class="tecla" href={`${inicio}#${slug}`}>
+          {t.proyectos.volver}
+        </a>
+        <a class="tecla" href={`${inicio}#contacto`}>
+          {t.hero.escribir}
+        </a>
+      </p>
+    </nav>
   </article>
 </Base>
 
@@ -159,6 +188,7 @@ const { Content } = await render(proyecto);
     margin-top: -4rem;
     border: clamp(6px, 1vw, 12px) solid var(--portatil);
     border-radius: 0.75rem;
+    view-transition-name: captura;
   }
 
   dl {
@@ -181,8 +211,45 @@ const { Content } = await render(proyecto);
     padding-bottom: 4rem;
   }
 
-  .volver {
-    padding-block: 3rem 2rem;
+  .seguir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-top: 4rem;
+    padding-block: 2rem 0;
+    border-top: 2px solid var(--riel);
+  }
+
+  .siguiente {
+    display: grid;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+
+  .cual {
+    font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.5rem);
+    font-variation-settings: 'CASL' 0.5;
+    font-weight: 750;
+    line-height: 1.1;
+    text-decoration: underline;
+    text-decoration-color: var(--subrayado);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .siguiente:hover .cual {
+    text-decoration-color: currentColor;
+  }
+
+  .de-que {
+    color: var(--tinta-texto);
+    font-size: 1.15rem;
+  }
+
+  .seguir .acciones {
+    margin-top: 0;
   }
 
   @media (min-width: 64rem) {

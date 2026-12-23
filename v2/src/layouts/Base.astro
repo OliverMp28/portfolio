@@ -15,10 +15,14 @@ interface Props {
   descripcion: string;
   /** La 404 no se indexa ni tiene versión en otro idioma. */
   indexable?: boolean;
+  /** Id de cada título y el que tiene en el otro idioma. */
+  anclas?: Record<string, string>;
 }
 
-const { idioma, pagina, titulo, descripcion, indexable = true } = Astro.props;
+const { idioma, pagina, titulo, descripcion, indexable = true, anclas } = Astro.props;
 const t = usarTextos(idioma);
+// Cada ficha se comparte con su propia imagen.
+const imagen = pagina.tipo === 'proyecto' ? pagina.slug : 'portada';
 const absoluta = (camino: string) => new URL(camino, Astro.site).href;
 
 const persona = {
@@ -60,12 +64,34 @@ const persona = {
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={absoluta(ruta(idioma, pagina))} />
     <meta property="og:locale" content={t.idioma.codigo} />
-    <meta property="og:image" content={absoluta(`/redes/portada-${idioma}.png`)} />
+    <meta property="og:image" content={absoluta(`/redes/${imagen}-${idioma}.png`)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.hero.titulo} />
+    <meta
+      property="og:image:alt"
+      content={imagen === 'portada' ? t.hero.titulo : titulo}
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta
+      name="theme-color"
+      content="#e6e6e4"
+      media="(prefers-color-scheme: light)"
+      data-tono="dia"
+    />
+    <meta
+      name="theme-color"
+      content="#16241f"
+      media="(prefers-color-scheme: dark)"
+      data-tono="noche"
+    />
+    <link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+      data-dia="/favicon-dia.svg"
+      data-noche="/favicon.svg"
+    />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
     <Font cssVariable="--fuente-recursive" preload />
     <script is:inline set:html={temaInicial.replaceAll('\r\n', '\n').trim()} />
     {pagina.tipo === 'inicio' && indexable && (
@@ -76,13 +102,15 @@ const persona = {
     <a class="saltar" href="#contenido">
       {t.saltar}
     </a>
-    <Cabecera idioma={idioma} pagina={pagina} />
+    <Cabecera idioma={idioma} pagina={pagina} anclas={anclas} />
     <main id="contenido">
       <slot />
     </main>
     <Pie idioma={idioma} />
     <script>
       import '@/scripts/lampara';
+      import '@/scripts/lectura';
+      import '@/scripts/captura';
     </script>
   </body>
 </html>

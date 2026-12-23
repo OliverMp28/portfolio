@@ -50,7 +50,8 @@ const teclas = Array.from({ length: filas }, (_, f) => {
 <div class="escritorio">
   <svg viewBox="0 0 800 640" aria-hidden="true">
     <g class="luz">
-      <circle class="luz-lejos" cx="190" cy="380" r="400"></circle>
+      <circle class="luz-lejos" cx="190" cy="380" r="336"></circle>
+      <circle class="luz-media" cx="190" cy="380" r="246"></circle>
     </g>
 
     <g class="ventana">
@@ -157,8 +158,19 @@ const teclas = Array.from({ length: filas }, (_, f) => {
     transition: transform 320ms steps(4, end);
   }
 
+  /* La luz llega antes a lo que está más cerca. */
+  .luz .luz-media {
+    transition-delay: 50ms;
+  }
+  .luz .luz-lejos {
+    transition-delay: 100ms;
+  }
+
   .luz-cerca {
     fill: var(--luz-cerca);
+  }
+  .luz-media {
+    fill: var(--luz-media);
   }
   .luz-lejos {
     fill: var(--luz-lejos);
@@ -246,6 +258,11 @@ const teclas = Array.from({ length: filas }, (_, f) => {
     border-radius: 0.2rem;
     background: var(--pantalla);
     container-type: inline-size;
+  }
+
+  .escritorio:has(.interruptor:hover) .esfera {
+    stroke: var(--soporte);
+    stroke-width: 5;
   }
 
   .interruptor {

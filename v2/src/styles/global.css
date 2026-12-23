@@ -24,7 +24,8 @@
 
   /* De noche, lo único cálido es la lámpara y lo que ilumina. */
   --luz-cerca: light-dark(transparent, #4a3d23);
-  --luz-lejos: light-dark(transparent, #1c2e27);
+  --luz-media: light-dark(transparent, #26352a);
+  --luz-lejos: light-dark(transparent, #1c2d26);
   --luz-mesa: light-dark(transparent, #92622f);
   --luz-canto: light-dark(transparent, #7b6638);
 
@@ -84,8 +85,22 @@
     font-family: var(--fuente-recursive);
     font-size: 1.0625rem;
     line-height: 1.6;
+    /* Lo que ocupa la cabecera, que acompaña la lectura. */
+    scroll-padding-top: 4rem;
+    scrollbar-color: var(--subrayado) transparent;
+  }
+
+  /*
+    Suave dentro de la página, pero directo al llegar desde otra: a mitad de
+    camino, la animación se corta y no llega a su sitio.
+  */
+  html[data-suave] {
     scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
+  }
+
+  ::selection {
+    background: var(--tecla-encendida);
+    color: #1a160b;
   }
 
   body {
@@ -124,6 +139,14 @@
     cursor: pointer;
   }
 
+  /* Sin la espera del doble toque ni el destello gris: ya se hunden al pulsar. */
+  a,
+  button,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   [hidden] {
     display: none !important;
   }
@@ -145,11 +168,15 @@
     color: var(--tinta);
     font-weight: 650;
     text-decoration: none;
+    user-select: none;
   }
 
-  .tecla:hover {
-    color: var(--tinta);
-    background: color-mix(in srgb, var(--acento) 14%, transparent);
+  /* En táctil, el estado de "encima" se quedaría puesto después de tocar. */
+  @media (hover: hover) {
+    .tecla:hover {
+      color: var(--tinta);
+      background: color-mix(in srgb, var(--acento) 14%, transparent);
+    }
   }
 
   .tecla:active {
@@ -265,8 +292,57 @@
   navigation: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
+::view-transition-group(*) {
+  animation-duration: 220ms;
+}
+
+/* La captura de un proyecto viaja de la portada a su ficha (scripts/captura.ts). */
+::view-transition-group(captura) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+::view-transition-old(captura),
+::view-transition-new(captura) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* En papel solo queda lo que se lee, y siempre de día. */
+@media print {
+  html[data-tema] {
+    color-scheme: light;
+    background: none;
+  }
+
+  /* El CV tiene su propio cuerpo de letra y manda sobre este. */
   html {
+    font-size: 10.5pt;
+  }
+
+  body > header,
+  body > footer,
+  .saltar,
+  .tecla,
+  .solo-pantalla {
+    display: none !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* La dirección no se puede pulsar en una hoja. */
+  .enlaces a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-weight: 400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-suave] {
     scroll-behavior: auto;
   }
 
@@ -274,6 +350,7 @@
     navigation: none;
   }
 
+  ::view-transition-group(*),
   *,
   ::before,
   ::after {

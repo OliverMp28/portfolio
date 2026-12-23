@@ -4,15 +4,17 @@
   color: var(--pantalla-texto);
 }
 
-.portatil-pantalla > div {
+.portatil-pantalla > * {
   position: absolute;
   inset: 0;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 160ms steps(3, end);
 }
 
-.portatil-pantalla > div[data-visible='true'] {
+.portatil-pantalla > [data-visible='true'] {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .portatil-pantalla .editor {
@@ -38,6 +40,52 @@
   font-weight: 400;
 }
 
+.portatil-pantalla .linea {
+  display: block;
+  margin-inline: -1.2em;
+  padding-inline: 1.2em;
+}
+
+/* Al pulsar la lámpara se ve pasar la ejecución por las líneas de pulsar(). */
+.portatil-pantalla .editor[data-corre] .linea {
+  animation: linea-corre 180ms steps(1, end);
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(5) {
+  animation-delay: 420ms;
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(6) {
+  animation-delay: 560ms;
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(7) {
+  animation-delay: 700ms;
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(8) {
+  animation-delay: 840ms;
+}
+
+.portatil-pantalla .editor[data-corre] .linea:nth-child(4) {
+  animation: none;
+}
+
+@keyframes linea-corre {
+  from {
+    background: var(--pantalla-pestana);
+    box-shadow: inset 0.35em 0 var(--pantalla-cadena);
+  }
+}
+
 .portatil-pantalla .barra-estado {
   padding: 0.1em 1.2em;
   background: var(--pantalla-barra);
@@ -61,6 +109,22 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+/* La misma barra del editor, ahora con adónde lleva la pantalla. */
+.portatil-pantalla .abrir {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.35em 1em;
+  background: var(--pantalla-barra);
+  color: #0c1a15;
+  font-size: 3.6cqw;
+  font-weight: 650;
+  opacity: 0;
+}
+
+.portatil-pantalla .captura:hover .abrir {
+  opacity: 1;
 }
 
 .portatil-pantalla .buscador {

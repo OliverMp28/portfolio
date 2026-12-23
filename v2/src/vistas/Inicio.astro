@@ -27,14 +27,19 @@ const otros = proyectos.filter(({ data }) => data.tipo === 'lista');
 
 const capturas: Captura[] = await Promise.all(
   principales.map(async ({ slug, data }) => {
-    if (!data.captura) return { slug, imagen: null };
+    const enlace = {
+      slug,
+      titulo: data.titulo,
+      href: ruta(idioma, { tipo: 'proyecto', slug }),
+    };
+    if (!data.captura) return { ...enlace, imagen: null };
     const opciones = { src: data.captura, format: 'webp' as const, quality: 78 };
     const [pequena, grande] = await Promise.all([
       getImage({ ...opciones, width: 640 }),
       getImage({ ...opciones, width: 1280 }),
     ]);
     return {
-      slug,
+      ...enlace,
       imagen: {
         src: grande.src,
         srcSet: `${pequena.src} 640w, ${grande.src} 1280w`,
@@ -75,7 +80,7 @@ const origenes = {
   'ahorro-tranquilo': origenDe('ahorro-tranquilo'),
   portfolio: {
     nombre: nombres.portfolio[idioma],
-    href: 'https://github.com/OliverMp28/portfolio',
+    href: perfil.repositorio,
   },
   'primer-daino': { nombre: nombres.inicios[idioma], href: '#inicios' },
   tout: { nombre: 'Tout', href: '#inicios' },
@@ -87,6 +92,14 @@ const origenes = {
 // Lo que se ve en el portátil es el código real del interruptor.
 const fuente = codigoLampara.replaceAll('\r\n', '\n');
 const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
+
+/** En la presentación, el nombre de un proyecto lleva a él y lo enseña en el portátil. */
+const presentacion = t.hero.texto.split(/(Vout|Daino)/).map((trozo) => ({
+  trozo,
+  proyecto: principales.find((p) => p.data.titulo === trozo),
+}));
+
+const dominio = (url: string) => new URL(url).hostname;
 ---
 
 <Base
@@ -100,7 +113,17 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
       <div class="columna">
         <section class="presentacion">
           <h1>{t.hero.titulo}</h1>
-          <p class="entrada">{t.hero.texto}</p>
+          <p class="entrada">
+            {presentacion.map(({ trozo, proyecto }) =>
+              proyecto ? (
+                <a href={`#${proyecto.slug}`} data-muestra={proyecto.slug}>
+                  {trozo}
+                </a>
+              ) : (
+                trozo
+              ),
+            )}
+          </p>
           <p>{perfil.disponibilidad[idioma]}</p>
           <p class="acciones">
             <a class="tecla tecla-principal" href="#proyectos">
@@ -109,14 +132,14 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             <a class="tecla" href={ruta(idioma, { tipo: 'cv' })}>
               {t.hero.cv}
             </a>
-            <a class="tecla" href={`mailto:${perfil.correo}`}>
+            <a class="tecla" href="#contacto">
               {t.hero.escribir}
             </a>
           </p>
         </section>
       </div>
 
-      <div class="escena">
+      <div class="escena solo-pantalla">
         <Escritorio idioma={idioma}>
           <Pantalla
             client:media="(min-width: 64rem)"
@@ -124,6 +147,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             codigo={codigo}
             archivo="lampara.ts"
             busqueda={t.proyectos.busqueda}
+            abrir={t.proyectos.leer}
           />
         </Escritorio>
         <p class="pista" data-pista hidden>
@@ -134,17 +158,24 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
       <section class="proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
         <h2 id="titulo-proyectos">{t.proyectos.titulo}</h2>
         {principales.map((proyecto) => (
-          <article data-proyecto={proyecto.slug}>
+          <article id={proyecto.slug} data-proyecto={proyecto.slug}>
             <h3>{proyecto.data.titulo}</h3>
             {proyecto.data.captura && (
-              <Image
-                class="captura"
-                src={proyecto.data.captura}
-                alt={proyecto.data.capturaAlt ?? ''}
-                widths={[400, 700]}
-                sizes="(min-width: 64rem) 1px, 92vw"
-                loading="lazy"
-              />
+              <a
+                class="toca"
+                href={ruta(idioma, { tipo: 'proyecto', slug: proyecto.slug })}
+                tabindex="-1"
+              >
+                <Image
+                  class="captura"
+                  data-captura={proyecto.slug}
+                  src={proyecto.data.captura}
+                  alt={proyecto.data.capturaAlt ?? ''}
+                  widths={[400, 700]}
+                  sizes="(min-width: 64rem) 1px, 92vw"
+                  loading="lazy"
+                />
+              </a>
             )}
             {proyecto.data.gancho && <p class="gancho">{proyecto.data.gancho}</p>}
             <p class="resumen">{proyecto.data.resumen}</p>
@@ -179,8 +210,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
               )}
               {proyecto.data.web && (
                 <a href={proyecto.data.web}>
-                  {t.proyectos.probar}
-                  <span class="sr-only">: {proyecto.data.titulo}</span>
+                  {t.proyectos.probar} {dominio(proyecto.data.web)}
                 </a>
               )}
               {proyecto.data.codigo && (
@@ -219,8 +249,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
             <p class="enlaces">
               {data.web && (
                 <a href={data.web}>
-                  {t.proyectos.probar}
-                  <span class="sr-only">: {data.titulo}</span>
+                  {t.proyectos.probar} {dominio(data.web)}
                 </a>
               )}
               {data.codigo && (
@@ -236,7 +265,11 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     </section>
   )}
 
-  <section class="contenedor bloque" id="herramientas" aria-labelledby="titulo-tec">
+  <section
+    class="contenedor bloque solo-pantalla"
+    id="herramientas"
+    aria-labelledby="titulo-tec"
+  >
     <h2 id="titulo-tec">{t.teclado.titulo}</h2>
     <p class="intro">{t.teclado.intro}</p>
     <Teclado idioma={idioma} origenes={origenes} />
@@ -247,7 +280,10 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     <ol class="lista">
       {experiencia.map((puesto) => (
         <li>
-          <p class="cuando">{puesto.periodo[idioma]}</p>
+          <p class="cuando">
+            {puesto.periodo[idioma]}
+            {puesto.duracion && <span class="duracion">{puesto.duracion[idioma]}</span>}
+          </p>
           <div>
             <h3>{puesto.puesto[idioma]}</h3>
             <p class="dato">{puesto.empresa[idioma]}</p>
@@ -273,48 +309,54 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
 
   <section class="contenedor bloque" id="sobre-mi" aria-labelledby="titulo-mi">
     <h2 id="titulo-mi">{t.sobreMi.titulo}</h2>
-    <div class="sobre-mi">
-      <Image
-        src={fotoOliver}
-        alt={perfil.nombreCorto}
-        width={176}
-        height={176}
-        densities={[1, 2]}
-        class="foto"
-      />
-      <div class="texto">
-        {t.sobreMi.texto.map((parrafo) => (
-          <p>{parrafo}</p>
-        ))}
+    <div class="yo">
+      <div class="sobre-mi">
+        <Image
+          src={fotoOliver}
+          alt={perfil.nombreCorto}
+          width={176}
+          height={176}
+          densities={[1, 2]}
+          class="foto"
+        />
+        <div class="texto">
+          {t.sobreMi.texto.map((parrafo) => (
+            <p>{parrafo}</p>
+          ))}
+        </div>
       </div>
-    </div>
 
-    <div class="dos">
-      <div>
-        <h3>{t.sobreMi.estudios}</h3>
-        <ul>
-          {estudios.map((estudio) => (
-            <li>
-              {estudio.titulo[idioma]}
-              <span class="dato">
-                {estudio.centro[idioma]}, {estudio.periodo[idioma].toLowerCase()}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3>{t.sobreMi.idiomas}</h3>
-        <ul>
-          {idiomasHablados.map((hablado) => (
-            <li>{hablado[idioma]}</li>
-          ))}
-        </ul>
+      <div class="dos">
+        <div>
+          <h3>{t.sobreMi.estudios}</h3>
+          <ul>
+            {estudios.map((estudio) => (
+              <li>
+                {estudio.titulo[idioma]}
+                <span class="dato">
+                  {estudio.centro[idioma]}, {estudio.periodo[idioma].toLowerCase()}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>{t.sobreMi.idiomas}</h3>
+          <ul>
+            {idiomasHablados.map((hablado) => (
+              <li>{hablado[idioma]}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="contenedor bloque" id="inicios" aria-labelledby="titulo-inicios">
+  <section
+    class="contenedor bloque solo-pantalla"
+    id="inicios"
+    aria-labelledby="titulo-inicios"
+  >
     <h2 id="titulo-inicios">{t.inicios.titulo}</h2>
     <p>{t.inicios.texto}</p>
     <Balda idioma={idioma} actuales={{ daino: origenes.daino, vout: origenes.vout }} />
@@ -326,19 +368,35 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
   <section class="contenedor bloque" id="contacto" aria-labelledby="titulo-contacto">
     <h2 id="titulo-contacto">{t.contacto.titulo}</h2>
     <p>{perfil.disponibilidad[idioma]}</p>
+    <p
+      class="dato"
+      data-hora
+      data-mas={t.contacto.horaMas}
+      data-menos={t.contacto.horaMenos}
+      hidden
+    ></p>
     <p class="correo">
-      <a href={`mailto:${perfil.correo}`}>{perfil.correo}</a>
+      <a href={`mailto:${perfil.correo}`} data-correo>
+        {perfil.correo}
+      </a>
     </p>
     <p class="acciones">
       <button
         type="button"
-        class="tecla"
+        class="tecla tecla-principal copiar"
         data-copiar={perfil.correo}
         data-copiado={t.contacto.copiado}
+        data-seleccionado={t.contacto.seleccionado}
         hidden
       >
-        {t.contacto.copiar}
+        <span class="antes">{t.contacto.copiar}</span>
+        <span class="despues">{t.contacto.copiado}</span>
       </button>
+      <a class="tecla" href={`mailto:${perfil.correo}`}>
+        {t.contacto.abrir}
+      </a>
+    </p>
+    <p class="acciones otras">
       <a class="tecla" href={ruta(idioma, { tipo: 'cv' })}>
         {t.hero.cv}
       </a>
@@ -355,6 +413,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
 
 <script>
   import '@/scripts/copiar';
+  import '@/scripts/hora';
 </script>
 
 <style>
@@ -394,6 +453,21 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     gap: 0.75rem;
   }
 
+  @media (max-width: 26rem) {
+    /* Los tres botones, en una fila. */
+    .presentacion .acciones {
+      gap: 0.5rem;
+    }
+
+    .presentacion .tecla {
+      flex: 1 1 auto;
+      padding-inline: 0.6rem;
+      font-size: clamp(0.8rem, 3.9vw, 0.95rem);
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
+
   /* Debajo de la mesa, entre las patas. */
   .pista {
     position: absolute;
@@ -414,6 +488,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     position: relative;
     z-index: 1;
     max-width: 34rem;
+    padding-top: 2.5rem;
   }
 
   .proyectos h2,
@@ -490,6 +565,30 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
   .captura {
     border-radius: 0.5rem;
     border: 8px solid var(--portatil);
+  }
+
+  .duracion {
+    display: block;
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  /* Los dos textos ocupan el mismo hueco: el botón no cambia de tamaño. */
+  .copiar {
+    display: inline-grid;
+  }
+
+  .copiar span {
+    grid-area: 1 / 1;
+  }
+
+  .copiar:not([data-hecho]) .despues,
+  .copiar[data-hecho] .antes {
+    visibility: hidden;
+  }
+
+  .otras {
+    margin-top: 0.75rem;
   }
 
   .bloque {
@@ -574,14 +673,20 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
 
   .texto {
     display: grid;
+    align-content: start;
     gap: 1rem;
     max-width: 40rem;
   }
 
+  .yo {
+    display: grid;
+    gap: 2.5rem 4rem;
+  }
+
   .dos {
     display: grid;
+    align-content: start;
     gap: 2rem 3rem;
-    margin-top: 2.5rem;
   }
 
   .dos h3 {
@@ -627,7 +732,23 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
     }
   }
 
+  /* Con el dedo hace falta más sitio que con el ratón. */
+  @media (pointer: coarse) {
+    .enlaces a {
+      padding-block: 0.4rem;
+    }
+  }
+
   @media (min-width: 64rem) {
+    /* Los estudios, al lado del texto y no debajo. */
+    .yo {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+    }
+
+    .dos {
+      grid-template-columns: 1fr;
+    }
+
     .otro {
       grid-template-columns: minmax(0, 32rem) 1fr;
     }
@@ -644,13 +765,15 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
       grid-row: 1 / span 2;
       align-self: start;
       position: sticky;
-      top: max(1rem, calc(50vh - 18rem));
+      /* Centrado, pero nunca debajo de la cabecera. */
+      top: max(4.5rem, calc(50vh - 17rem));
       max-width: none;
       margin-right: -2rem;
     }
 
+    /* Deja asomar "Proyectos" por abajo: se ve que la página sigue. */
     .presentacion {
-      min-height: calc(100vh - 6rem);
+      min-height: calc(100vh - 13rem);
     }
 
     .proyectos {
@@ -663,7 +786,7 @@ const codigo = /function pulsar[^]*?\n\}/.exec(fuente)?.[0] ?? '';
       padding-block: 2.5rem;
     }
 
-    .proyectos .captura {
+    .proyectos .toca {
       display: none;
     }
   }

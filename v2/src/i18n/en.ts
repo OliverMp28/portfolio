@@ -1,7 +1,7 @@
 import type { Textos } from './es';
 
 export const en: Textos = {
-  idioma: { cambiar: 'Español', codigo: 'en_GB' },
+  idioma: { cambiar: 'Español', invitar: 'Leer en español', codigo: 'en_GB' },
   meta: {
     titulo: 'Oliver Llauca, full stack developer',
     descripcion:
@@ -28,8 +28,9 @@ export const en: Textos = {
   proyectos: {
     titulo: 'Projects',
     leer: 'How it is built',
-    probar: 'Try it',
-    codigo: 'See the code',
+    probar: 'Try it at',
+    codigo: 'Code on GitHub',
+    seguir: 'Continue with',
     otros: 'Also published',
     estadoEtiqueta: 'Status',
     fraseEtiqueta: 'Choose a sentence to see what the search engine understands',
@@ -66,6 +67,7 @@ export const en: Textos = {
     versiones: 'This portfolio has a past too: the 2025 version against this one',
     ahora: 'Today',
     comparar: 'Compare',
+    seVe: '{ano}: {antes}%. Today: {hoy}%',
     altCalculadora: 'The calculator running, with number and operator buttons.',
     altStellargia: 'Stellargia start screen, with a ringed planet.',
     codigo: 'See the code',
@@ -75,6 +77,7 @@ export const en: Textos = {
     descripcion:
       'Experience, projects, education and tools of Oliver Llauca, full stack developer in Almería, Spain. Also available as a PDF.',
     descargar: 'Download as PDF',
+    paginas: '1 page',
   },
   cara: {
     cejas: 'Raise eyebrows',
@@ -107,9 +110,16 @@ export const en: Textos = {
     titulo: 'Let’s talk',
     copiar: 'Copy email',
     copiado: 'Email copied',
+    seleccionado: 'Email selected: copy it with your keyboard',
+    abrir: 'Open in your mail app',
+    horaMas: 'Time in Almería: {hora}, {horas} ahead of you.',
+    horaMenos: 'Time in Almería: {hora}, {horas} behind you.',
   },
   pie: 'Built with Astro. The code on the laptop is the code that turns on the lamp.',
   anterior: 'How it improved since 2025',
+  repositorio: 'Code of this website',
+  apagar: 'Turn the lamp off on your way out',
+  encender: 'Turn the lamp on',
   juego: {
     etiqueta: 'Dinosaur game',
     jugar: 'Play',

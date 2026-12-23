@@ -1,4 +1,7 @@
 ---
+/*
+  El final del escritorio: la misma mesa, con la lámpara a mano para quien se va.
+*/
 import { perfil } from '@/data/perfil';
 import { usarTextos } from '@/i18n';
 import { ruta, type Idioma } from '@/i18n/rutas';
@@ -13,17 +16,126 @@ const t = usarTextos(idioma);
 
 <footer>
   <div class="contenedor">
+    <button type="button" class="salida" data-lampara="texto" data-espera>
+      <span class="de-noche">{t.apagar}</span>
+      <span class="de-dia">{t.encender}</span>
+      <svg viewBox="0 0 120 124" aria-hidden="true">
+        <path class="pata-atras" d="M22 84l8-4 23 44H42zM98 84l-8-4-23 44h11z"></path>
+        <circle class="esfera" cx="60" cy="52" r="50"></circle>
+        <g class="crateres">
+          <ellipse cx="46" cy="30" rx="13" ry="10"></ellipse>
+          <ellipse cx="76" cy="36" rx="7" ry="6"></ellipse>
+          <ellipse cx="62" cy="59" rx="17" ry="12"></ellipse>
+          <ellipse cx="29" cy="57" rx="7" ry="9"></ellipse>
+          <ellipse cx="88" cy="66" rx="9" ry="11"></ellipse>
+        </g>
+        <path class="pata" d="M24 124l36-24 36 24H80L60 111l-20 13z"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="tabla" aria-hidden="true"></div>
+  <div class="contenedor letra">
     <p>
-      {perfil.nombre}. {t.pie}{' '}
-      <a href={ruta(idioma, { tipo: 'versiones' })}>{t.anterior}</a>.
+      {perfil.nombre}. {t.pie}
     </p>
+    <ul>
+      <li>
+        <a href={perfil.repositorio}>{t.repositorio}</a>
+      </li>
+      <li>
+        <a href={ruta(idioma, { tipo: 'versiones' })}>{t.anterior}</a>
+      </li>
+    </ul>
   </div>
 </footer>
 
 <style>
   footer {
-    padding-block: 2rem 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  /* En la portada, la lámpara queda al lado del contacto. */
+  @media (min-width: 64rem) {
+    :global(main:has(> #contacto)) + footer {
+      margin-top: -8rem;
+    }
+  }
+
+  .salida {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-left: auto;
     color: var(--tinta-suave);
     font-size: 0.95rem;
+    text-align: right;
+  }
+
+  .salida[data-espera] {
+    visibility: hidden;
+  }
+
+  .salida span {
+    padding-bottom: 0.9rem;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.2em;
+  }
+
+  .salida:hover span {
+    color: var(--tinta);
+    text-decoration-color: currentColor;
+  }
+
+  .salida svg {
+    flex: none;
+    width: clamp(5.5rem, 11vw, 9.5rem);
+    height: auto;
+  }
+
+  .de-noche,
+  :global([data-tema='noche']) .de-dia {
+    display: none;
+  }
+
+  :global([data-tema='noche']) .de-noche {
+    display: inline;
+  }
+
+  .esfera {
+    fill: var(--luna);
+  }
+  .crateres {
+    fill: var(--crater);
+  }
+  .pata {
+    fill: var(--soporte);
+  }
+  .pata-atras {
+    fill: var(--soporte-oscuro);
+  }
+
+  .tabla {
+    height: 1.25rem;
+    border-bottom: 0.45rem solid var(--mesa-canto);
+    background: var(--mesa);
+  }
+
+  .letra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2.5rem;
+    padding-block: 1.5rem 2rem;
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
   }
 </style>

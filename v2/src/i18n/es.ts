@@ -1,5 +1,5 @@
 export const es = {
-  idioma: { cambiar: 'English', codigo: 'es_ES' },
+  idioma: { cambiar: 'English', invitar: 'Read in English', codigo: 'es_ES' },
   meta: {
     titulo: 'Oliver Llauca, desarrollador full stack',
     descripcion:
@@ -26,8 +26,9 @@ export const es = {
   proyectos: {
     titulo: 'Proyectos',
     leer: 'Cómo está hecho',
-    probar: 'Probarlo',
-    codigo: 'Ver el código',
+    probar: 'Probar en',
+    codigo: 'Código en GitHub',
+    seguir: 'Sigue con',
     otros: 'También está publicado',
     estadoEtiqueta: 'Estado',
     fraseEtiqueta: 'Elige una frase para ver lo que entiende el buscador',
@@ -64,6 +65,7 @@ export const es = {
     versiones: 'Este portfolio también tuvo un antes: la versión de 2025 contra esta',
     ahora: 'Hoy',
     comparar: 'Comparar',
+    seVe: '{ano}: {antes} %. Hoy: {hoy} %',
     altCalculadora: 'La calculadora en marcha, con botones de números y operaciones.',
     altStellargia: 'Pantalla de inicio de Stellargia, con un planeta con anillo.',
     codigo: 'Ver el código',
@@ -73,6 +75,7 @@ export const es = {
     descripcion:
       'Experiencia, proyectos, estudios y herramientas de Oliver Llauca, desarrollador full stack en Almería. También en PDF.',
     descargar: 'Descargar en PDF',
+    paginas: '1 página',
   },
   cara: {
     cejas: 'Levantar las cejas',
@@ -102,9 +105,16 @@ export const es = {
     titulo: 'Hablamos',
     copiar: 'Copiar correo',
     copiado: 'Correo copiado',
+    seleccionado: 'Correo seleccionado: cópialo con el teclado',
+    abrir: 'Abrir en tu correo',
+    horaMas: 'Hora en Almería: {hora}, {horas} más que donde estás.',
+    horaMenos: 'Hora en Almería: {hora}, {horas} menos que donde estás.',
   },
   pie: 'Hecho con Astro. El código del portátil es el que enciende la lámpara.',
   anterior: 'En qué mejoró desde 2025',
+  repositorio: 'Código de esta web',
+  apagar: 'Apaga la lámpara al salir',
+  encender: 'Enciende la lámpara',
   juego: {
     etiqueta: 'Juego del dinosaurio',
     jugar: 'Jugar',

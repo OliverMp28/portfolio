@@ -51,11 +51,20 @@ const primera = tecnologias[0]?.id;
 <fieldset class="portatil">
   <legend class="sr-only">{t.teclado.titulo}</legend>
   <div class="base" aria-hidden="true"></div>
-  {tecnologias.map(({ id, nombre, fila, usos }) => {
+  {tecnologias.map(({ id, nombre, fila, usos }, i) => {
     const prueba = pruebaDe(id);
     return (
       <div class="par">
-        <label class:list={['pieza', `fila-${fila}`]}>
+        <label
+          class:list={[
+            'pieza',
+            `fila-${fila}`,
+            {
+              empieza: tecnologias[i - 1]?.fila !== fila,
+              acaba: tecnologias[i + 1]?.fila !== fila,
+            },
+          ]}
+        >
           <input
             type="radio"
             name="tecnologia"
@@ -134,14 +143,13 @@ const primera = tecnologias[0]?.id;
 
 <style>
   .portatil {
+    --hueco: clamp(0.3rem, 1vw, 0.6rem);
     position: relative;
     isolation: isolate;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: auto;
-    column-gap: clamp(0.3rem, 1vw, 0.6rem);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--hueco);
     padding: 0 clamp(0.6rem, 2vw, 1.75rem) clamp(0.9rem, 2vw, 1.75rem);
-    scroll-margin-top: 1rem;
   }
 
   .par {
@@ -157,13 +165,20 @@ const primera = tecnologias[0]?.id;
     background: var(--portatil-base);
   }
 
+  /*
+    En móvil y en portátiles bajos no caben a la vez la pantalla y todas las
+    teclas: la pantalla se queda arriba y las teclas pasan por debajo.
+  */
   .pantalla {
-    grid-row: 1;
-    grid-column: 1 / -1;
+    position: sticky;
+    top: 2.9rem;
+    z-index: 1;
+    order: -1;
+    flex: 1 0 calc(100% + 2 * clamp(0.6rem, 2vw, 1.75rem));
     display: none;
     grid-template-rows: auto 1fr;
     grid-template-columns: minmax(0, 1fr);
-    min-height: 22.5rem;
+    min-height: 20.5rem;
     margin-inline: calc(-1 * clamp(0.6rem, 2vw, 1.75rem));
     margin-bottom: 1.1rem;
     border: clamp(8px, 1.2vw, 16px) solid var(--portatil);
@@ -210,7 +225,7 @@ const primera = tecnologias[0]?.id;
   }
 
   .tira li {
-    flex: 0 0 11.5rem;
+    flex: 0 0 10.75rem;
     scroll-snap-align: start;
   }
 
@@ -277,6 +292,7 @@ const primera = tecnologias[0]?.id;
   /* Teclas con canto: las de los botones, en pequeño. */
   .pieza {
     position: relative;
+    flex: 0 0 calc((100% - 3 * var(--hueco)) / 4);
     display: grid;
     justify-items: center;
     align-content: center;
@@ -302,6 +318,8 @@ const primera = tecnologias[0]?.id;
     inset: 0;
     opacity: 0;
     cursor: pointer;
+    /* Con las flechas, la tecla no se queda debajo de la pantalla. */
+    scroll-margin-block: 29rem 1rem;
   }
 
   .nombre {
@@ -323,8 +341,10 @@ const primera = tecnologias[0]?.id;
     opacity: 0.65;
   }
 
-  .pieza:hover {
-    color: var(--tecla-encendida);
+  @media (hover: hover) {
+    .pieza:hover {
+      color: var(--tecla-encendida);
+    }
   }
 
   .pieza:has(:checked) {
@@ -349,27 +369,36 @@ const primera = tecnologias[0]?.id;
     color: var(--tinta-suave);
   }
 
+  /*
+    Diecisiete columnas de las que cada tecla ocupa dos. Cada fila empieza media
+    tecla más adentro, como en un teclado.
+  */
   @media (min-width: 48rem) {
     .portatil {
-      grid-template-columns: repeat(17, minmax(0, 1fr));
+      --columna: calc((100% - 16 * var(--hueco)) / 17);
+    }
+
+    .pantalla {
+      top: 4.4rem;
+      min-height: 22.5rem;
     }
 
     .pieza {
-      grid-column: span 2;
+      flex-basis: calc(2 * var(--columna) + var(--hueco));
       --alto: 5.2rem;
     }
 
-    /* Cada fila empieza media tecla más adentro, como en un teclado. */
-    .fila-1 {
-      grid-row: 2;
+    .fila-2.empieza {
+      margin-left: calc(var(--columna) + var(--hueco));
     }
-    .fila-2 {
-      grid-row: 3;
-      translate: 50%;
+
+    /* Cierra la fila: sin esto cabría una tecla más. */
+    .fila-2.acaba {
+      margin-right: var(--columna);
     }
-    .fila-3 {
-      grid-row: 4;
-      translate: 100%;
+
+    .fila-3.empieza {
+      margin-left: calc(2 * (var(--columna) + var(--hueco)));
     }
   }
 

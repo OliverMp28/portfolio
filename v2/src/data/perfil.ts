@@ -10,6 +10,7 @@ export const perfil = {
   web: 'https://oliver-llauca.vercel.app',
   github: 'https://github.com/OliverMp28',
   linkedin: 'https://www.linkedin.com/in/oliver-l-233417295/',
+  repositorio: 'https://github.com/OliverMp28/portfolio',
   puesto: {
     es: 'Desarrollador full stack',
     en: 'Full stack developer',
@@ -30,6 +31,8 @@ export interface Puesto {
   empresa: Traducido;
   puesto: Traducido;
   periodo: Traducido;
+  /** Para no tener que restar fechas. Solo sale en la portada. */
+  duracion?: Traducido;
   texto: Traducido;
   /** Capturas que se enseñan en la portada. */
   webs?: { imagen: 'perfumes' | 'inmobiliaria'; alt: Traducido }[];
@@ -43,6 +46,7 @@ export const experiencia: Puesto[] = [
       es: 'De marzo de 2024 a septiembre de 2025',
       en: 'March 2024 to September 2025',
     },
+    duracion: { es: 'Año y medio', en: 'A year and a half' },
     texto: {
       es: 'Entré en prácticas y me quedé como programador. Trabajé en Time Laboris, sobre todo en el backend con PHP y bases de datos SQL, y también en la interfaz.',
       en: 'I joined as an intern and stayed on as a developer. I worked on Time Laboris, mostly on the backend with PHP and SQL databases, and also on the interface.',

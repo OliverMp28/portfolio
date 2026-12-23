@@ -19,7 +19,7 @@ pnpm dev
 | `pnpm preview` | Sirve el build. La CSP solo actúa aquí, no en `dev`                             |
 | `pnpm check`   | Tipos                                                                           |
 | `pnpm lint`    | ESLint y Prettier                                                               |
-| `pnpm generar` | Los PDF del CV y las imágenes para redes, que se guardan en `public/`           |
+| `pnpm generar` | Los PDF del CV, las imágenes para redes y el icono de iOS, en `public/`         |
 | `pnpm test`    | Playwright y axe sobre el build. Antes: `pnpm exec playwright install chromium` |
 
 Si hay otro `pnpm preview` abierto, los tests no arrancan: se para con `pnpm exec astro preview stop`.
@@ -48,6 +48,29 @@ Un proyecto existe en los dos idiomas con el mismo nombre de archivo. Con `publi
 - **CSP con hashes.** Por eso no hay atributos `style`, ni `<ClientRouter />`, ni Shiki. Las transiciones entre páginas son las nativas del navegador.
 - **`src/scripts/tema-inicial.js` va en línea** para que no parpadee el tema. `astro.config.mjs` calcula su hash.
 - **pnpm espera 3 días** antes de aceptar una versión nueva y no ejecuta scripts de instalación (`pnpm-workspace.yaml`).
+
+## Detalles de uso
+
+Cosas que no se ven en una captura. Casi todas tienen su prueba en `tests/detalles.spec.ts`.
+
+| Detalle                                                                                    | Está en                   |
+| ------------------------------------------------------------------------------------------ | ------------------------- |
+| Cambiar de idioma no pierde el sitio, tampoco en las fichas, donde los títulos son otros   | `scripts/lectura.ts`      |
+| Si el navegador prefiere el otro idioma, su enlace se hace notar                           | `scripts/tema-inicial.js` |
+| La lámpara cambia en todas las pestañas, y al volver atrás la página no se queda desfasada | `scripts/lampara.ts`      |
+| Quien no toca la lámpara sigue al sistema, y la pista solo sale a quien no la ha usado     | `scripts/lampara.ts`      |
+| Al pulsarla, el portátil recorre las líneas que se acaban de ejecutar                      | `islas/Pantalla.css`      |
+| Se enciende también el icono de la pestaña y la barra del navegador en el móvil            | `scripts/tema-inicial.js` |
+| Nombrar un proyecto en la presentación lo enseña en el portátil                            | `islas/Pantalla.tsx`      |
+| La captura de un proyecto viaja hasta su ficha                                             | `scripts/captura.ts`      |
+| La pantalla del teclado se queda a la vista mientras se prueban teclas                     | `Teclado.astro`           |
+| Copiar el correo no cambia el tamaño del botón; si no se puede, lo deja seleccionado       | `scripts/copiar.ts`       |
+| La hora de Almería solo sale a quien está en otro huso                                     | `scripts/hora.ts`         |
+| Los enlaces dicen a qué web llevan, y el del CV lo que pesa                                | `vistas/`                 |
+| Los comparadores dicen en voz alta lo que se ve, no un número                              | `scripts/comparador.ts`   |
+| Al imprimir solo queda lo que se lee, con las direcciones escritas                         | `styles/global.css`       |
+
+El desplazamiento es suave dentro de la página, pero directo al llegar desde otra: animado se cortaba a mitad de camino.
 
 ## La versión de 2025
 
