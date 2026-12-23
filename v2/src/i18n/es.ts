@@ -17,7 +17,7 @@ export const es = {
   hero: {
     titulo: 'Soy Oliver. Hago aplicaciones web de principio a fin.',
     texto:
-      'Soy desarrollador full stack y vivo en Almería. Mis dos proyectos más grandes son Vout, un portal de juegos que se maneja con la cara, y Daino, un juego en el que cada nivel es una canción. Los dos se pueden probar ahora mismo.',
+      'Soy desarrollador full stack y vivo en Almería. He creado Vout, un portal de juegos que se maneja con la cara, y Daino, un juego en el que cada nivel es una canción.',
     verProyectos: 'Ver proyectos',
     cv: 'Ver CV',
     escribir: 'Escribirme',
@@ -50,9 +50,8 @@ export const es = {
   sobreMi: {
     titulo: 'Sobre mí',
     texto: [
-      'Empecé Ingeniería de Sistemas en Perú, me formé en desarrollo multiplataforma y web en Granada y pasé año y medio programando en una empresa. Ahora sigo formándome en la Universidad de Almería.',
-      'Me gusta entender las cosas hasta el fondo. Por eso Vout tiene su propio servidor de identidad y Daino analiza la música él mismo en vez de pedírselo a otro servicio.',
-      'Cuando una idea me da curiosidad, la construyo en mi tiempo libre para entenderla. Daino empezó así en 2023 y lo he rehecho desde cero con lo que sé ahora. Es mi manera de no parar nunca de aprender.',
+      'Empecé Ingeniería de Sistemas en Perú, me formé como desarrollador en Granada y sigo formándome en la Universidad de Almería.',
+      'Cuando una idea me da curiosidad, la construyo en mi tiempo libre para entenderla hasta el fondo. Por eso Vout tiene su propio servidor de identidad y Daino analiza la música él mismo.',
     ],
     estudios: 'Estudios',
     herramientas: 'Con qué trabajo',
@@ -60,6 +59,8 @@ export const es = {
   },
   inicios: {
     titulo: 'Por dónde empecé',
+    ver: 'Ver mis primeros proyectos',
+    ocultar: 'Ocultar mis primeros proyectos',
     texto: 'Arrastra cada pantalla para ver en qué se convirtió.',
     hoy: 'Hoy es',
     versiones: 'Este portfolio también tuvo un antes: la versión de 2025 contra esta',

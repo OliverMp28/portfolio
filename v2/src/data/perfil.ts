@@ -34,6 +34,8 @@ export interface Puesto {
   /** Para no tener que restar fechas. Solo sale en la portada. */
   duracion?: Traducido;
   texto: Traducido;
+  /** En la portada ya se cuenta entre los proyectos. */
+  soloCv?: boolean;
   /** Capturas que se enseñan en la portada. */
   webs?: { imagen: 'perfumes' | 'inmobiliaria'; alt: Traducido }[];
 }
@@ -84,6 +86,7 @@ export const experiencia: Puesto[] = [
     empresa: { es: 'Portal inmobiliario', en: 'Real estate portal' },
     puesto: { es: 'Desarrollador full stack', en: 'Full stack developer' },
     periodo: { es: 'En mi tiempo libre', en: 'In my spare time' },
+    soloCv: true,
     texto: {
       es: 'Somos tres: un socio que conoce el sector inmobiliario peruano, un desarrollador centrado en backend y base de datos, y yo. Llevo el frontend, parte del backend, el buscador y el despliegue.',
       en: 'There are three of us: a partner who knows the Peruvian real estate sector, a developer focused on backend and database, and me. I handle the frontend, part of the backend, the search engine and deployment.',

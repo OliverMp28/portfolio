@@ -2,9 +2,6 @@
 titulo: Real estate portal
 gancho: Search for a home the way you would describe it.
 resumen: A portal for the Peruvian market, built as a team. You write what you want in your own words and the search engine turns it into filters.
-detalle:
-  clave: It searches by meaning, not just by words.
-  texto: What doesn’t fit in a form field, like "near parks", still counts when ranking the results.
 orden: 3
 tipo: ficha
 estado: desarrollo

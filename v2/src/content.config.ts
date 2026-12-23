@@ -11,8 +11,6 @@ const proyectos = defineCollection({
       /** Una frase corta que se lee antes que nada. */
       gancho: z.string().optional(),
       resumen: z.string(),
-      /** Lo más curioso del proyecto por dentro. */
-      detalle: z.object({ clave: z.string(), texto: z.string() }).optional(),
       orden: z.number().int(),
       /** "ficha": tiene página propia. "lista": solo sale en la portada. */
       tipo: z.enum(['ficha', 'lista']),

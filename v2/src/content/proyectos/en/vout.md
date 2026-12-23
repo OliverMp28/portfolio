@@ -2,9 +2,6 @@
 titulo: Vout
 gancho: Games you control with your face.
 resumen: A game portal with one account for every game and gesture control that turns the camera into a controller.
-detalle:
-  clave: The camera stays on the device.
-  texto: The browser detects every gesture on its own. On a laptop with integrated graphics it takes about 75 milliseconds.
 orden: 1
 tipo: ficha
 estado: produccion

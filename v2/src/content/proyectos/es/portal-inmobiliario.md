@@ -2,9 +2,6 @@
 titulo: Portal inmobiliario
 gancho: Busca casa como se lo contarías a alguien.
 resumen: Un portal para el mercado peruano, hecho en equipo. Escribes lo que quieres con tus palabras y el buscador lo convierte en filtros.
-detalle:
-  clave: Busca por significado, no solo por palabras.
-  texto: Lo que no cabe en una casilla, como "cerca de parques", también cuenta al ordenar los resultados.
 orden: 3
 tipo: ficha
 estado: desarrollo

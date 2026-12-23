@@ -179,28 +179,7 @@ const dominio = (url: string) => new URL(url).hostname;
             )}
             {proyecto.data.gancho && <p class="gancho">{proyecto.data.gancho}</p>}
             <p class="resumen">{proyecto.data.resumen}</p>
-            {proyecto.data.detalle && (
-              <p class="resumen">
-                <strong>{proyecto.data.detalle.clave}</strong>{' '}
-                {proyecto.data.detalle.texto}
-              </p>
-            )}
-            <dl>
-              <div>
-                <dt>{t.proyectos.rol}</dt>
-                <dd>{proyecto.data.rol}</dd>
-              </div>
-              <div>
-                <dt>{t.proyectos.tecnologias}</dt>
-                <dd>
-                  <HechoCon lista={proyecto.data.tecnologias} />
-                </dd>
-              </div>
-              <div>
-                <dt>{t.proyectos.estadoEtiqueta}</dt>
-                <dd>{t.proyectos.estado[proyecto.data.estado]}</dd>
-              </div>
-            </dl>
+            <HechoCon lista={proyecto.data.tecnologias} />
             <p class="enlaces">
               {tieneFicha(proyecto) && (
                 <a href={ruta(idioma, { tipo: 'proyecto', slug: proyecto.slug })}>
@@ -218,6 +197,9 @@ const dominio = (url: string) => new URL(url).hostname;
                   {t.proyectos.codigo}
                   <span class="sr-only">: {proyecto.data.titulo}</span>
                 </a>
+              )}
+              {proyecto.data.estado === 'desarrollo' && (
+                <span class="dato">{t.proyectos.estado.desarrollo}</span>
               )}
             </p>
           </article>
@@ -278,32 +260,34 @@ const dominio = (url: string) => new URL(url).hostname;
   <section class="contenedor bloque" id="experiencia" aria-labelledby="titulo-exp">
     <h2 id="titulo-exp">{t.experiencia.titulo}</h2>
     <ol class="lista">
-      {experiencia.map((puesto) => (
-        <li>
-          <p class="cuando">
-            {puesto.periodo[idioma]}
-            {puesto.duracion && <span class="duracion">{puesto.duracion[idioma]}</span>}
-          </p>
-          <div>
-            <h3>{puesto.puesto[idioma]}</h3>
-            <p class="dato">{puesto.empresa[idioma]}</p>
-            <p>{puesto.texto[idioma]}</p>
-            {puesto.webs && (
-              <div class="webs">
-                {puesto.webs.map(({ imagen, alt }) => (
-                  <Image
-                    src={webs[imagen]}
-                    alt={alt[idioma]}
-                    widths={[300, 600]}
-                    sizes="(min-width: 48rem) 19rem, 45vw"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </li>
-      ))}
+      {experiencia
+        .filter(({ soloCv }) => !soloCv)
+        .map((puesto) => (
+          <li>
+            <p class="cuando">
+              {puesto.periodo[idioma]}
+              {puesto.duracion && <span class="duracion">{puesto.duracion[idioma]}</span>}
+            </p>
+            <div>
+              <h3>{puesto.puesto[idioma]}</h3>
+              <p class="dato">{puesto.empresa[idioma]}</p>
+              <p>{puesto.texto[idioma]}</p>
+              {puesto.webs && (
+                <div class="webs">
+                  {puesto.webs.map(({ imagen, alt }) => (
+                    <Image
+                      src={webs[imagen]}
+                      alt={alt[idioma]}
+                      widths={[300, 600]}
+                      sizes="(min-width: 48rem) 19rem, 45vw"
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
     </ol>
   </section>
 
@@ -358,7 +342,13 @@ const dominio = (url: string) => new URL(url).hostname;
     aria-labelledby="titulo-inicios"
   >
     <h2 id="titulo-inicios">{t.inicios.titulo}</h2>
-    <p>{t.inicios.texto}</p>
+    <details class="plegado">
+      <summary class="tecla">
+        <span class="ver">{t.inicios.ver}</span>
+        <span class="ocultar">{t.inicios.ocultar}</span>
+      </summary>
+    </details>
+    <p class="arrastra">{t.inicios.texto}</p>
     <Balda idioma={idioma} actuales={{ daino: origenes.daino, vout: origenes.vout }} />
     <p class="pasado">
       <a href={ruta(idioma, { tipo: 'versiones' })}>{t.inicios.versiones}</a>
@@ -512,7 +502,7 @@ const dominio = (url: string) => new URL(url).hostname;
     color: var(--acento);
   }
 
-  /* Cuatro voces: el gancho, la explicación, lo que destaca y los datos. */
+  /* Lo justo para decidir si se abre: el resto está en la ficha. */
   .gancho {
     font-size: clamp(1.3rem, 1.15rem + 0.7vw, 1.6rem);
     font-variation-settings: 'CASL' 0.5;
@@ -525,32 +515,6 @@ const dominio = (url: string) => new URL(url).hostname;
     color: var(--tinta-texto);
   }
 
-  strong {
-    color: var(--tinta);
-    font-weight: 700;
-  }
-
-  dl {
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.94rem;
-    line-height: 1.45;
-  }
-
-  dl div {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1rem;
-  }
-
-  dt {
-    color: var(--tinta-suave);
-  }
-
-  dd {
-    color: var(--tinta-texto);
-  }
-
   .dato {
     color: var(--tinta-suave);
   }
@@ -558,6 +522,7 @@ const dominio = (url: string) => new URL(url).hostname;
   .enlaces {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 0.4rem 1.5rem;
     font-weight: 650;
   }
@@ -702,6 +667,40 @@ const dominio = (url: string) => new URL(url).hostname;
     display: block;
   }
 
+  /*
+    En escritorio la balda es una fila y se ve de un vistazo. En móvil son cuatro
+    pantallas seguidas, así que espera a que alguien quiera verla.
+  */
+  .plegado summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .plegado summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .plegado:not([open]) .ocultar,
+  .plegado[open] .ver {
+    display: none;
+  }
+
+  .plegado[open] {
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 63.99rem) {
+    .plegado:not([open]) ~ :global(:is(.arrastra, .balda)) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .plegado {
+      display: none;
+    }
+  }
+
   .pasado {
     margin-top: 2rem;
   }
@@ -734,6 +733,10 @@ const dominio = (url: string) => new URL(url).hostname;
 
   /* Con el dedo hace falta más sitio que con el ratón. */
   @media (pointer: coarse) {
+    .enlaces {
+      row-gap: 0;
+    }
+
     .enlaces a {
       padding-block: 0.4rem;
     }
@@ -750,7 +753,7 @@ const dominio = (url: string) => new URL(url).hostname;
     }
 
     .otro {
-      grid-template-columns: minmax(0, 32rem) 1fr;
+      grid-template-columns: minmax(0, 24rem) 1fr;
     }
 
     .reparto {
@@ -781,7 +784,7 @@ const dominio = (url: string) => new URL(url).hostname;
     }
 
     article {
-      min-height: 62vh;
+      min-height: 50vh;
       justify-content: center;
       padding-block: 2.5rem;
     }

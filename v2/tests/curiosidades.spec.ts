@@ -88,8 +88,13 @@ test.describe('teclado de tecnologías', () => {
 
 test('los monitores de la balda comparan antes y hoy con el teclado', async ({
   page,
+  isMobile,
 }) => {
   await page.goto('/');
+  if (isMobile) {
+    await expect(page.locator('.balda')).toBeHidden();
+    await page.getByText('Ver mis primeros proyectos').click();
+  }
   const barra = page.getByRole('slider', { name: /Daino/ });
   const comparador = page.locator('[data-comparador]').first();
   await barra.focus();

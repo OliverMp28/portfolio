@@ -2,9 +2,6 @@
 titulo: Vout
 gancho: Juegos que se manejan con la cara.
 resumen: Un portal de juegos con una sola cuenta para todos y un control por gestos que convierte la cámara en un mando.
-detalle:
-  clave: La cámara no sale del dispositivo.
-  texto: El navegador detecta cada gesto por su cuenta. En un portátil con gráfica integrada tarda unos 75 milisegundos.
 orden: 1
 tipo: ficha
 estado: produccion

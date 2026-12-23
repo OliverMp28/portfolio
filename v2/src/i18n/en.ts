@@ -19,7 +19,7 @@ export const en: Textos = {
   hero: {
     titulo: 'I’m Oliver. I build web applications from start to finish.',
     texto:
-      'I’m a full stack developer living in Almería, Spain. My two biggest projects are Vout, a game portal you control with your face, and Daino, a game where every level is a song. You can try both right now.',
+      'I’m a full stack developer living in Almería, Spain. I created Vout, a game portal you control with your face, and Daino, a game where every level is a song.',
     verProyectos: 'See projects',
     cv: 'See CV',
     escribir: 'Email me',
@@ -52,9 +52,8 @@ export const en: Textos = {
   sobreMi: {
     titulo: 'About me',
     texto: [
-      'I started Systems Engineering in Peru, trained in cross-platform and web development in Granada, and spent a year and a half programming at a company. I keep studying at the University of Almería.',
-      'I like to understand things all the way down. That is why Vout has its own identity server, and why Daino analyses the music itself instead of asking another service.',
-      'When an idea makes me curious, I build it in my spare time to understand it. Daino started that way in 2023, and I have rebuilt it from scratch with what I know now. It is how I never stop learning.',
+      'I started Systems Engineering in Peru, trained as a developer in Granada, and keep studying at the University of Almería.',
+      'When an idea makes me curious, I build it in my spare time to understand it all the way down. That is why Vout has its own identity server and Daino analyses the music itself.',
     ],
     estudios: 'Education',
     herramientas: 'What I work with',
@@ -62,6 +61,8 @@ export const en: Textos = {
   },
   inicios: {
     titulo: 'Where I started',
+    ver: 'See my first projects',
+    ocultar: 'Hide my first projects',
     texto: 'Drag each screen to see what it became.',
     hoy: 'Today it is',
     versiones: 'This portfolio has a past too: the 2025 version against this one',
